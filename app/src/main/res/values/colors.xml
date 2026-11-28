@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="termi_bg">#030712</color>
+    <color name="termi_blue">#3B82F6</color>
+    <color name="termi_cyan">#22D3EE</color>
+    <color name="termi_text">#E8F1FF</color>
+    <color name="termi_muted">#8AA3C7</color>
+</resources>

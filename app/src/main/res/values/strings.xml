@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TermiCast</string>
+    <string name="terminal">TERMINAL</string>
+    <string name="files">FILES</string>
+    <string name="queue">QUEUE</string>
+    <string name="player">PLAYER</string>
+    <string name="notification_channel_playback">Playback</string>
+    <string name="notification_channel_cast">Casting</string>
+</resources>
