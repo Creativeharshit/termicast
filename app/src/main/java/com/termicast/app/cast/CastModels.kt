@@ -32,7 +32,7 @@ data class CastMethodInfo(
     val enabled: Boolean
 )
 
-enum class NetworkCastProtocol { ROKU_ECP, KODI_JSON_RPC, VLC_HTTP }
+enum class NetworkCastProtocol { ROKU_ECP, KODI_JSON_RPC, VLC_HTTP, AIRPLAY }
 
 data class NetworkCastDevice(
     val name: String,

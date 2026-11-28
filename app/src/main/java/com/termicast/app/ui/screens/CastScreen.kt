@@ -128,7 +128,7 @@ fun CastScreen(
         item {
             TermiScreenTitle(
                 title = "Cast Deck",
-                subtitle = "Browser QR // DLNA // Roku // Kodi // VLC",
+                subtitle = "Browser QR // DLNA // Roku // Kodi // VLC // AirPlay",
                 icon = Icons.Rounded.Cast,
                 accent = TermiGreen,
                 onBack = onBack,
@@ -490,7 +490,7 @@ fun CastScreen(
         }
 
         item {
-            SectionLabel(index = "02", title = "Roku / Kodi / VLC network control", accent = TermiCyan)
+            SectionLabel(index = "02", title = "Roku / Kodi / VLC / AirPlay network control", accent = TermiCyan)
         }
         item {
             TermiGlassCard(accent = TermiCyan) {
@@ -634,8 +634,8 @@ fun CastScreen(
                 InfoRow("browser qr", "READY", accent = TermiGreen)
                 InfoRow("dlna / upnp", "READY", accent = TermiGreen)
                 InfoRow("bluetooth", "SYSTEM", accent = TermiCyan)
-                InfoRow("Roku ECP / Kodi JSON-RPC / VLC HTTP", "ADAPTERS", accent = TermiGreen)
-                InfoRow("Google Cast / AirPlay / Miracast / Tizen / webOS", "NOT BUILT", accent = TermiAmber)
+                InfoRow("Roku ECP / Kodi JSON-RPC / VLC HTTP / AirPlay", "ADAPTERS", accent = TermiGreen)
+                InfoRow("Google Cast / Miracast / Tizen / webOS / Fire TV / WebRTC", "NOT BUILT", accent = TermiAmber)
             }
         }
 
@@ -653,7 +653,7 @@ fun CastScreen(
 
         item {
             Text(
-                text = "Browser QR, DLNA / UPnP, Roku ECP, Kodi JSON-RPC and VLC HTTP adapters are included. Roku/Kodi/VLC devices are added by IP probe. Google Cast, AirPlay, Miracast, Fire TV ADB, Samsung Tizen, LG webOS and WebRTC remain unimplemented.",
+                text = "Browser QR, DLNA / UPnP, Roku ECP, Kodi JSON-RPC, VLC HTTP and AirPlay (v1 video) adapters are included. Devices are added by IP probe. Google Cast, Miracast, Fire TV ADB, Samsung Tizen, LG webOS and WebRTC remain unimplemented.",
                 color = TermiMuted,
                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
             )
@@ -709,7 +709,7 @@ private fun castMethods(): List<CastMethodInfo> {
         CastMethodInfo("dlna", "DLNA / UPnP", "SSDP + SOAP AVTransport", CastBadge.READY, true),
         CastMethodInfo("bt", "Android share", "System share handoff", CastBadge.SYSTEM, true),
         CastMethodInfo("cast", "Google Cast", "Cast SDK adapter", CastBadge.UNAVAILABLE, false),
-        CastMethodInfo("airplay", "AirPlay", "RAOP / AirPlay 2", CastBadge.UNAVAILABLE, false),
+        CastMethodInfo("airplay", "AirPlay", "AirPlay v1 video HTTP", CastBadge.READY, true),
         CastMethodInfo("miracast", "Miracast", "Wi-Fi Display handoff", CastBadge.UNAVAILABLE, false),
         CastMethodInfo("roku", "Roku ECP", "HTTP ECP control", CastBadge.READY, true),
         CastMethodInfo("firetv", "Fire TV", "ADB / DIAL adapter", CastBadge.UNAVAILABLE, false),

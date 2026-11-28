@@ -48,7 +48,16 @@ class NetworkProtocolController {
                     )
                 }
             }
-            error("No supported Roku, Kodi or VLC control endpoint found at $host. Enable the device's network remote-control service and verify its port.")
+            // AirPlay receivers expose real device info at /info on TCP/7000 (AirPlay v1 video).
+            request("http://$host:7000/info", username = username, password = password).use { response ->
+                if (response.isSuccessful) {
+                    return@runCatching NetworkCastDevice(
+                        name = "AirPlay ($host)", host = host, port = 7000,
+                        protocol = NetworkCastProtocol.AIRPLAY, description = "AirPlay v1 video receiver", authUser = username, authPassword = password
+                    )
+                }
+            }
+            error("No supported Roku, Kodi, VLC or AirPlay control endpoint found at $host. Enable the device's network remote-control service and verify its port.")
         }
     }
 
@@ -79,6 +88,11 @@ class NetworkProtocolController {
                         checkSuccess(response, "VLC HTTP play")
                     }
                 }
+                NetworkCastProtocol.AIRPLAY -> {
+                    // Real AirPlay v1 video: POST /play with a text/parameters body. Receiver pulls the URL itself.
+                    val body = "Content-Location: $mediaUrl\r\nStart-Position: 0.0\r\n"
+                    airPlayRequest(device, "/play", method = "POST", body = body).use { checkSuccess(it, "AirPlay play") }
+                }
             }
         }
     }
@@ -95,6 +109,7 @@ class NetworkProtocolController {
                     kodi(device, "Player.PlayPause", JSONObject().put("playerid", playerId))
                 }
                 NetworkCastProtocol.VLC_HTTP -> request("http://${device.host}:${device.port}/requests/status.xml?command=pl_pause", username = device.authUser, password = device.authPassword).use { checkSuccess(it, "VLC pause") }
+                NetworkCastProtocol.AIRPLAY -> airPlayRequest(device, "/rate?value=0.0", method = "POST").use { checkSuccess(it, "AirPlay pause") }
             }
         }
     }
@@ -111,6 +126,20 @@ class NetworkProtocolController {
             check(!payload.has("error")) { "Kodi $method rejected: ${payload.optJSONObject("error")}" }
             return payload
         }
+    }
+
+    private fun airPlayRequest(device: NetworkCastDevice, path: String, method: String = "GET", body: String? = null): okhttp3.Response {
+        val url = "http://${device.host}:${device.port}$path"
+        val builder = Request.Builder().url(url).header("User-Agent", "TermiCast/1.0").header("X-Apple-ProtocolVersion", "1")
+        if (device.authPassword.isNotEmpty()) builder.header("Authorization", Credentials.basic(device.authUser, device.authPassword))
+        val emptyBody = "".toRequestBody("text/parameters; charset=utf-8".toMediaType())
+        when (method.uppercase()) {
+            "POST" -> builder.post((body ?: "").toRequestBody("text/parameters; charset=utf-8".toMediaType()))
+            "PUT" -> builder.put((body ?: "").toRequestBody("text/parameters; charset=utf-8".toMediaType()))
+            "GET" -> Unit
+            else -> builder.method(method.uppercase(), body?.toRequestBody("text/parameters; charset=utf-8".toMediaType()) ?: emptyBody)
+        }
+        return http.newCall(builder.build()).execute()
     }
 
     private fun request(url: String, method: String = "GET", body: String? = null, username: String? = null, password: String? = null): okhttp3.Response {

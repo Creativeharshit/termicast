@@ -274,6 +274,32 @@ fun SettingsScreen(
                     accent = TermiCyan,
                     valueLabel = "${(settings.fontScale * 100).toInt()}%"
                 )
+                Spacer(Modifier.height(6.dp))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    TermiButton(
+                        text = "A-",
+                        onClick = { onFontScale((settings.fontScale - 0.1f).coerceIn(0.9f, 1.8f)) },
+                        accent = TermiCyan,
+                        enabled = settings.fontScale > 0.9f + 0.001f,
+                        modifier = Modifier.weight(1f)
+                    )
+                    TermiButton(
+                        text = "Reset",
+                        onClick = { onFontScale(1.4f) },
+                        accent = TermiCyan,
+                        modifier = Modifier.weight(1f)
+                    )
+                    TermiButton(
+                        text = "A+",
+                        onClick = { onFontScale((settings.fontScale + 0.1f).coerceIn(0.9f, 1.8f)) },
+                        accent = TermiCyan,
+                        enabled = settings.fontScale < 1.8f - 0.001f,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
             }
         }
 
