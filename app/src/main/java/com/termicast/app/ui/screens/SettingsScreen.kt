@@ -219,7 +219,7 @@ fun SettingsScreen(
                         text = "LOGO PALETTE",
                         color = TermiText,
                         style = MaterialTheme.typography.labelMedium.copy(
-                            fontSize = 9.sp,
+                            fontSize = 12.sp,
                             letterSpacing = 0.8.sp
                         )
                     )
@@ -269,7 +269,7 @@ fun SettingsScreen(
                 TermiSlider(
                     label = "Font size",
                     value = settings.fontScale,
-                    valueRange = 0.7f..1.6f,
+                    valueRange = 0.9f..1.8f,
                     onValueChange = onFontScale,
                     accent = TermiCyan,
                     valueLabel = "${(settings.fontScale * 100).toInt()}%"
@@ -289,14 +289,14 @@ fun SettingsScreen(
                             text = "LOCAL RECEIVER",
                             color = TermiText,
                             style = MaterialTheme.typography.labelMedium.copy(
-                                fontSize = 9.sp,
+                                fontSize = 12.sp,
                                 letterSpacing = 0.8.sp
                             )
                         )
                         Text(
                             text = serverLabel,
                             color = serverColor,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp)
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp)
                         )
                     }
                     TermiPill(
@@ -336,7 +336,7 @@ fun SettingsScreen(
                 Text(
                     text = "Port change karne ke baad header ke server button se stop/start kijiye. QR receiver / aur /media serve karta hai.",
                     color = TermiMuted,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, lineHeight = 11.sp)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
                 )
                 Spacer(Modifier.height(8.dp))
                 TermiButton(
@@ -362,7 +362,7 @@ fun SettingsScreen(
                             text = "TERMI AI",
                             color = TermiText,
                             style = MaterialTheme.typography.labelMedium.copy(
-                                fontSize = 9.sp,
+                                fontSize = 12.sp,
                                 letterSpacing = 0.8.sp
                             )
                         )
@@ -373,7 +373,7 @@ fun SettingsScreen(
                                 "Offline rule engine"
                             },
                             color = TermiMuted,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp)
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
                         )
                     }
                     TermiPill(
@@ -472,7 +472,7 @@ fun SettingsScreen(
                 Text(
                     text = "Test saved config par chalta hai. Pehle SAVE AI CONFIG dabaiye. Key local DataStore me rehti hai.",
                     color = TermiMuted,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, lineHeight = 11.sp)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
                 )
                 testResult?.let { result ->
                     Spacer(Modifier.height(7.dp))
@@ -481,7 +481,7 @@ fun SettingsScreen(
                     Text(
                         text = result,
                         color = TermiText,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp, lineHeight = 12.sp)
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 12.sp)
                     )
                 }
                 Spacer(Modifier.height(7.dp))
@@ -491,7 +491,7 @@ fun SettingsScreen(
                     Text(
                         text = "No media upload. No auto-run commands. No analytics.",
                         color = TermiMuted,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp)
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
                     )
                 }
             }
@@ -535,7 +535,7 @@ fun SettingsScreen(
                 Text(
                     text = "Ye sirf app data clear karta hai. Library files, MediaStore ya screenshots delete nahi hote.",
                     color = TermiMuted,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, lineHeight = 11.sp)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
                 )
             }
         }
@@ -551,7 +551,7 @@ fun SettingsScreen(
                         text = "TERMICAST // v${BuildConfig.VERSION_NAME}",
                         color = TermiText,
                         style = MaterialTheme.typography.labelMedium.copy(
-                            fontSize = 9.sp,
+                            fontSize = 12.sp,
                             letterSpacing = 0.7.sp
                         )
                     )
@@ -572,7 +572,7 @@ fun SettingsScreen(
                     Text(
                         text = "No WebView app shell. No demo media. No fake devices.",
                         color = TermiMuted,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, lineHeight = 11.sp)
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
                     )
                 }
                 Spacer(Modifier.height(8.dp))
@@ -645,7 +645,7 @@ fun SettingsScreen(
                 Text(
                     text = "$count entries remove honge. Library files untouched rahengi.",
                     color = TermiMuted,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp, lineHeight = 16.sp)
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.sp)
                 )
             },
             confirmButton = {

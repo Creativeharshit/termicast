@@ -97,7 +97,7 @@ fun TermiBottomNav(
                         text = tab.label,
                         color = tint,
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontSize = 7.sp,
+                            fontSize = 10.sp,
                             letterSpacing = 0.5.sp
                         ),
                         maxLines = 1

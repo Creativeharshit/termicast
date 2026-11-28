@@ -160,7 +160,7 @@ fun PlayerToolsSheet(
                     Text(
                         text = media.title,
                         color = TermiMuted,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -320,7 +320,7 @@ fun PlayerToolsSheet(
                                         text = "DECODER",
                                         color = TermiMuted,
                                         style = MaterialTheme.typography.labelSmall.copy(
-                                            fontSize = 8.sp,
+                                            fontSize = 11.sp,
                                             letterSpacing = 1.sp
                                         )
                                     )
@@ -331,7 +331,7 @@ fun PlayerToolsSheet(
                                 Text(
                                     text = "MediaCodec hardware path active. Software decoder preference is scheduled for M2; no fake toggle is shown.",
                                     color = TermiMuted,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, lineHeight = 11.sp)
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
                                 )
                             }
                         }
@@ -363,7 +363,7 @@ fun PlayerToolsSheet(
                             Text(
                                 text = "LoudnessEnhancer applies above 100%. Effect depends on device audio DSP.",
                                 color = TermiMuted,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, lineHeight = 11.sp)
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
                             )
                         }
                         item { SectionLabel("02", "5-band equalizer", TermiCyan) }
@@ -395,7 +395,7 @@ fun PlayerToolsSheet(
                                 Text(
                                     text = "No alternate audio tracks detected for this file.",
                                     color = TermiMuted,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp)
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp)
                                 )
                             } else {
                                 Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -411,7 +411,7 @@ fun PlayerToolsSheet(
                                             Text(
                                                 text = track.label,
                                                 color = TermiText,
-                                                style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
+                                                style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
                                                 modifier = Modifier.weight(1f),
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis
@@ -495,13 +495,13 @@ fun PlayerToolsSheet(
                                     Text(
                                         text = "A  ${state.abStartMs?.let(::formatDuration) ?: "--:--"}",
                                         color = TermiAmber,
-                                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp)
+                                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp)
                                     )
                                     Spacer(Modifier.width(12.dp))
                                     Text(
                                         text = "B  ${state.abEndMs?.let(::formatDuration) ?: "--:--"}",
                                         color = TermiAmber,
-                                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp)
+                                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp)
                                     )
                                     Spacer(Modifier.weight(1f))
                                     if (state.abStartMs != null && state.abEndMs != null) {
@@ -568,7 +568,7 @@ fun PlayerToolsSheet(
                                         text = "FOREGROUND PLAYBACK SERVICE",
                                         color = TermiGreen,
                                         style = MaterialTheme.typography.labelSmall.copy(
-                                            fontSize = 8.sp,
+                                            fontSize = 11.sp,
                                             letterSpacing = 0.7.sp
                                         )
                                     )
@@ -577,7 +577,7 @@ fun PlayerToolsSheet(
                                 Text(
                                     text = "Notification controls + MediaSession active. Playback continues when the app is backgrounded.",
                                     color = TermiMuted,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, lineHeight = 11.sp)
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
                                 )
                             }
                         }
@@ -661,7 +661,7 @@ fun PlayerToolsSheet(
                                         Text(
                                             text = "LOCAL CAST SERVER",
                                             color = TermiGreen,
-                                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp)
+                                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp)
                                         )
                                         Text(
                                             text = when (val server = serverState) {
@@ -671,7 +671,7 @@ fun PlayerToolsSheet(
                                                 CastServerState.Off -> "SERVER OFF"
                                             },
                                             color = TermiMuted,
-                                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
+                                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
                                         )
@@ -685,7 +685,7 @@ fun PlayerToolsSheet(
                                 Text(
                                     text = "Open the Cast screen for the QR code, media picker and real DLNA renderer list.",
                                     color = TermiMuted,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp, lineHeight = 12.sp)
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 12.sp)
                                 )
                                 Spacer(Modifier.height(8.dp))
                                 TermiButton(
@@ -710,7 +710,7 @@ fun PlayerToolsSheet(
                                     Text(
                                         text = "DLNA / UPnP",
                                         color = TermiText,
-                                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
+                                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
                                         modifier = Modifier.weight(1f)
                                     )
                                     TermiPill(text = "REAL SSDP", color = TermiGreen)
@@ -719,7 +719,7 @@ fun PlayerToolsSheet(
                                 Text(
                                     text = "SSDP M-SEARCH + SOAP AVTransport. Devices are discovered on the current LAN; no demo renderers.",
                                     color = TermiMuted,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, lineHeight = 11.sp)
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
                                 )
                             }
                         }
@@ -736,7 +736,7 @@ fun PlayerToolsSheet(
                             Text(
                                 text = "M1 real: Browser QR, DLNA, Bluetooth handoff. Google Cast, AirPlay, Roku, Tizen, webOS, Fire TV and WebRTC are M2 adapters and stay unavailable.",
                                 color = TermiMuted,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, lineHeight = 11.sp)
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
                             )
                         }
                     }

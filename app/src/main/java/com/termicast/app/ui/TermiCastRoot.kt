@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import com.termicast.app.AppGraph
 import com.termicast.app.ai.AiContext
 import com.termicast.app.cast.CastServerState
+import com.termicast.app.cast.NetworkCastDevice
 import com.termicast.app.data.TermiMedia
 import com.termicast.app.data.TermiSettings
 import com.termicast.app.data.formatDuration
@@ -90,6 +91,7 @@ fun TermiCastRoot() {
     val serverState by AppGraph.castServer.state.collectAsState()
     val devices by AppGraph.dlna.devices.collectAsState()
     val scanning by AppGraph.dlna.scanning.collectAsState()
+    var networkTargets by remember { mutableStateOf<List<NetworkCastDevice>>(emptyList()) }
 
     val shell = remember { ShellSession(File(context.filesDir, "home")) }
     DisposableEffect(shell) {
@@ -294,7 +296,7 @@ fun TermiCastRoot() {
     val scaledDensity = remember(baseDensity, settings.fontScale) {
         Density(
             density = baseDensity.density,
-            fontScale = baseDensity.fontScale * settings.fontScale.coerceIn(0.7f, 1.6f)
+            fontScale = baseDensity.fontScale * settings.fontScale.coerceIn(0.9f, 1.8f)
         )
     }
 
@@ -441,6 +443,22 @@ fun TermiCastRoot() {
                             serverState = serverState,
                             devices = devices,
                             scanning = scanning,
+                            networkTargets = networkTargets,
+                            onIdentifyNetworkTarget = { host, username, password ->
+                                val result = AppGraph.networkProtocols.identify(host, username, password)
+                                result.onSuccess { found ->
+                                    networkTargets = (networkTargets.filterNot { it.id == found.id } + found)
+                                }
+                                result
+                            },
+                            onCastNetworkTarget = { device ->
+                                val item = castMedia ?: AppGraph.player.current()
+                                val mediaUrl = AppGraph.castServer.mediaUrl()
+                                if (item == null) Result.failure(IllegalStateException("Select a media file first"))
+                                else if (mediaUrl == null) Result.failure(IllegalStateException("Start the cast server first"))
+                                else AppGraph.networkProtocols.cast(device, mediaUrl, item.title)
+                            },
+                            onPauseNetworkTarget = { device -> AppGraph.networkProtocols.pause(device) },
                             currentMedia = castMedia ?: playerState.current,
                             library = media,
                             onBack = { backToMain() },

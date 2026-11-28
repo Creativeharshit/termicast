@@ -128,7 +128,7 @@ fun TermiPill(
             text = text,
             color = if (filled) TermiBase else color,
             style = MaterialTheme.typography.labelSmall.copy(
-                fontSize = 8.sp,
+                fontSize = 11.sp,
                 letterSpacing = 0.8.sp
             ),
             maxLines = 1
@@ -200,7 +200,7 @@ fun TermiButton(
         Text(
             text = text.uppercase(),
             style = MaterialTheme.typography.labelMedium.copy(
-                fontSize = 9.sp,
+                fontSize = 12.sp,
                 letterSpacing = 0.9.sp
             ),
             maxLines = 1
@@ -222,14 +222,14 @@ fun SectionLabel(
         Text(
             text = index,
             color = accent,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp)
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp)
         )
         Spacer(Modifier.width(7.dp))
         Text(
             text = title.uppercase(),
             color = TermiText,
             style = MaterialTheme.typography.labelMedium.copy(
-                fontSize = 9.sp,
+                fontSize = 12.sp,
                 letterSpacing = 1.7.sp
             )
         )
@@ -275,7 +275,7 @@ fun StatTile(
             text = label.uppercase(),
             color = TermiMuted,
             style = MaterialTheme.typography.labelSmall.copy(
-                fontSize = 7.sp,
+                fontSize = 10.sp,
                 letterSpacing = 0.7.sp
             ),
             maxLines = 1
@@ -324,7 +324,7 @@ fun EmptyState(
         Text(
             text = message,
             color = TermiMuted,
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp, lineHeight = 16.sp),
+            style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.sp),
             textAlign = TextAlign.Center
         )
         if (actionLabel != null && onAction != null) {
@@ -351,7 +351,7 @@ fun TermiSlider(
                 text = label.uppercase(),
                 color = TermiMuted,
                 style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 8.sp,
+                    fontSize = 11.sp,
                     letterSpacing = 0.8.sp
                 ),
                 modifier = Modifier.weight(1f)
@@ -359,7 +359,7 @@ fun TermiSlider(
             Text(
                 text = valueLabel,
                 color = accent,
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp)
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp)
             )
         }
         Slider(
@@ -399,7 +399,7 @@ fun TermiSwitchRow(
                 text = label.uppercase(),
                 color = TermiText,
                 style = MaterialTheme.typography.labelMedium.copy(
-                    fontSize = 9.sp,
+                    fontSize = 12.sp,
                     letterSpacing = 0.7.sp
                 )
             )
@@ -407,7 +407,7 @@ fun TermiSwitchRow(
                 Text(
                     text = description,
                     color = TermiMuted,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp, lineHeight = 12.sp)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 12.sp)
                 )
             }
         }
@@ -540,7 +540,7 @@ fun TermiChip(
             Text(
                 text = text,
                 style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 8.sp,
+                    fontSize = 11.sp,
                     letterSpacing = 0.5.sp
                 )
             )
@@ -570,7 +570,7 @@ fun InfoRow(
             text = label.uppercase(),
             color = TermiMuted,
             style = MaterialTheme.typography.labelSmall.copy(
-                fontSize = 8.sp,
+                fontSize = 11.sp,
                 letterSpacing = 0.7.sp
             ),
             modifier = Modifier.weight(1f)
@@ -578,7 +578,7 @@ fun InfoRow(
         Text(
             text = value,
             color = accent,
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
+            style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -654,7 +654,7 @@ fun TermiScreenTitle(
                 text = subtitle.uppercase(),
                 color = TermiMuted,
                 style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 7.sp,
+                    fontSize = 10.sp,
                     letterSpacing = 0.7.sp
                 ),
                 maxLines = 1,
@@ -690,7 +690,7 @@ fun TermiCodeBlock(
             color = accent,
             style = TextStyle(
                 fontFamily = MaterialTheme.typography.bodySmall.fontFamily,
-                fontSize = 10.sp,
+                fontSize = 13.sp,
                 lineHeight = 16.sp
             ),
             modifier = Modifier.padding(end = if (showCopy) 26.dp else 0.dp)
@@ -764,7 +764,7 @@ fun SearchField(
                 Text(
                     text = "CLR",
                     color = accent,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                     modifier = Modifier
                         .clickable { onValueChange("") }
                         .padding(8.dp)

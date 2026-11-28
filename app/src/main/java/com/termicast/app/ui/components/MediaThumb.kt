@@ -88,7 +88,7 @@ fun MediaThumb(
                 Text(
                     text = media.displayDuration,
                     color = TermiText,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
                 )
             }
         }

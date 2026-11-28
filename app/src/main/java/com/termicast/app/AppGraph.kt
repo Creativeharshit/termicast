@@ -3,6 +3,7 @@ package com.termicast.app
 import android.content.Context
 import com.termicast.app.ai.TermiAi
 import com.termicast.app.cast.DlnaController
+import com.termicast.app.cast.NetworkProtocolController
 import com.termicast.app.cast.DlnaDiscovery
 import com.termicast.app.cast.LocalCastServer
 import com.termicast.app.data.BookmarksRepository
@@ -24,6 +25,7 @@ object AppGraph {
     lateinit var castServer: LocalCastServer
     lateinit var dlna: DlnaDiscovery
     lateinit var dlnaController: DlnaController
+    lateinit var networkProtocols: NetworkProtocolController
     lateinit var ai: TermiAi
 
     fun init(context: Context) {
@@ -39,6 +41,7 @@ object AppGraph {
         castServer = LocalCastServer(appContext)
         dlna = DlnaDiscovery(appContext)
         dlnaController = DlnaController()
+        networkProtocols = NetworkProtocolController()
         ai = TermiAi()
     }
 }

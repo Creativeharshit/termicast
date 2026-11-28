@@ -88,8 +88,8 @@ val TermiTypography = Typography(
     bodySmall = TextStyle(
         fontFamily = CutiveMono,
         fontWeight = FontWeight.Normal,
-        fontSize = 11.sp,
-        lineHeight = 16.sp
+        fontSize = 14.sp,
+        lineHeight = 19.sp
     ),
     labelLarge = TextStyle(
         fontFamily = CutiveMono,
@@ -101,15 +101,15 @@ val TermiTypography = Typography(
     labelMedium = TextStyle(
         fontFamily = CutiveMono,
         fontWeight = FontWeight.Normal,
-        fontSize = 10.sp,
-        lineHeight = 14.sp,
+        fontSize = 13.sp,
+        lineHeight = 18.sp,
         letterSpacing = 0.3.sp
     ),
     labelSmall = TextStyle(
         fontFamily = CutiveMono,
         fontWeight = FontWeight.Normal,
-        fontSize = 9.sp,
-        lineHeight = 12.sp,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
         letterSpacing = 0.3.sp
     )
 )

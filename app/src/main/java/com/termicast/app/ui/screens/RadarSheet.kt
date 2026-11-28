@@ -134,7 +134,7 @@ fun RadarSheet(
                     Text(
                         text = "Real SSDP scan // current LAN",
                         color = TermiMuted,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp)
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp)
                     )
                 }
                 TermiIconButton(
@@ -250,12 +250,12 @@ fun RadarSheet(
                     Text(
                         text = "SSDP // 239.255.255.250:1900",
                         color = TermiMuted,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp)
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
                     )
                     Text(
                         text = "M-SEARCH MediaRenderer:1",
                         color = TermiCyan.copy(alpha = 0.8f),
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp)
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
                     )
                 }
                 if (scanning) {
@@ -279,7 +279,7 @@ fun RadarSheet(
                         text = "CAST SERVER",
                         color = TermiText,
                         style = MaterialTheme.typography.labelMedium.copy(
-                            fontSize = 9.sp,
+                            fontSize = 12.sp,
                             letterSpacing = 0.7.sp
                         ),
                         modifier = Modifier.weight(1f)
@@ -336,7 +336,7 @@ fun RadarSheet(
                             "Abhi koi DLNA renderer nahi mila. TV same Wi-Fi par on kijiye, phir SCAN LAN dabaiye. TermiCast demo devices kabhi nahi banata."
                         },
                         color = TermiMuted,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp, lineHeight = 13.sp)
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 13.sp)
                     )
                 }
             } else {
@@ -362,7 +362,7 @@ fun RadarSheet(
                                 Text(
                                     text = device.name,
                                     color = TermiText,
-                                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
+                                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -371,7 +371,7 @@ fun RadarSheet(
                                         .filter { it.isNotBlank() }
                                         .joinToString(" • "),
                                     color = TermiMuted,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 6.sp),
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -386,7 +386,7 @@ fun RadarSheet(
             Text(
                 text = "Radar blips sirf real discovered devices ke liye draw hote hain. No mock devices, no fake signal strength.",
                 color = TermiMuted,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, lineHeight = 11.sp)
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
             )
         }
     }

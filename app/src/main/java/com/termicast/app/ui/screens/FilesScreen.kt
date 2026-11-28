@@ -191,14 +191,14 @@ fun FilesScreen(
                                 text = "MEDIA ACCESS REQUIRED",
                                 color = TermiAmber,
                                 style = MaterialTheme.typography.titleMedium.copy(
-                                    fontSize = 11.sp,
+                                    fontSize = 14.sp,
                                     letterSpacing = 1.sp
                                 )
                             )
                             Text(
                                 text = "Android 13+ needs READ_MEDIA_VIDEO and READ_MEDIA_AUDIO. TermiCast scans on-device only.",
                                 color = TermiMuted,
-                                style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.sp, lineHeight = 14.sp)
+                                style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 14.sp)
                             )
                         }
                     }
@@ -220,7 +220,7 @@ fun FilesScreen(
                                 text = "DEVICE STORAGE",
                                 color = TermiMuted,
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontSize = 8.sp,
+                                    fontSize = 11.sp,
                                     letterSpacing = 1.sp
                                 )
                             )
@@ -317,7 +317,7 @@ fun FilesScreen(
                         text = "SCANNING MEDIASTORE...",
                         color = TermiMuted,
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontSize = 8.sp,
+                            fontSize = 11.sp,
                             letterSpacing = 1.sp
                         )
                     )
@@ -381,7 +381,7 @@ fun FilesScreen(
                 Text(
                     text = "Ye MediaStore se real file delete karega:\n\n${target.title}\n\nYe action undo nahi hota.",
                     color = TermiMuted,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp, lineHeight = 16.sp)
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.sp)
                 )
             },
             confirmButton = {
@@ -418,7 +418,7 @@ fun FilesScreen(
                     Text(
                         text = target.title,
                         color = TermiText,
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp)
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp)
                     )
                     InfoRow("type", if (target.isVideo) "VIDEO" else "AUDIO", accent = TermiCyan)
                     InfoRow("mime", target.mimeType, accent = TermiCyan)
@@ -437,7 +437,7 @@ fun FilesScreen(
                     Text(
                         text = target.uri,
                         color = TermiMuted,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp, lineHeight = 12.sp),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 12.sp),
                         maxLines = 4,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -521,7 +521,7 @@ private fun MediaCard(
                 Text(
                     text = media.title,
                     color = TermiText,
-                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp, lineHeight = 13.sp),
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp, lineHeight = 13.sp),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -530,7 +530,7 @@ private fun MediaCard(
                     Text(
                         text = if (media.isVideo) media.resolution else media.bucket,
                         color = TermiMuted,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)
@@ -570,7 +570,7 @@ private fun MediaCard(
                 Text(
                     text = media.title,
                     color = TermiText,
-                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp),
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -586,7 +586,7 @@ private fun MediaCard(
                     Text(
                         text = "${media.displayDuration}  •  ${media.displaySize}  •  ${media.bucket}",
                         color = TermiMuted,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -725,7 +725,7 @@ private fun MenuText(text: String, color: Color = TermiText) {
         text = text,
         color = color,
         style = MaterialTheme.typography.labelMedium.copy(
-            fontSize = 9.sp,
+            fontSize = 12.sp,
             letterSpacing = 0.6.sp
         )
     )

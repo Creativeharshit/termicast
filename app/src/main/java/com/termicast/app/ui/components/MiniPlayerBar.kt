@@ -71,7 +71,7 @@ fun MiniPlayerBar(
                 Text(
                     text = media.title,
                     color = TermiText,
-                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -79,7 +79,7 @@ fun MiniPlayerBar(
                     text = if (state.isBuffering) "BUFFERING..." else if (state.isPlaying) "PLAYING // TAP TO OPEN" else "PAUSED // TAP TO OPEN",
                     color = if (state.isPlaying) TermiCyan else TermiMuted,
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = 7.sp,
+                        fontSize = 10.sp,
                         letterSpacing = 0.5.sp
                     ),
                     maxLines = 1

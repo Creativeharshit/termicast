@@ -21,7 +21,7 @@ enum class CastBadge(val label: String) {
     AUDIO_ONLY("AUDIO ONLY"),
     NO_DEVICE("NO DEVICE"),
     SYSTEM("SYSTEM"),
-    UNAVAILABLE("UNAVAILABLE")
+    UNAVAILABLE("NOT BUILT")
 }
 
 data class CastMethodInfo(
@@ -31,3 +31,17 @@ data class CastMethodInfo(
     val badge: CastBadge,
     val enabled: Boolean
 )
+
+enum class NetworkCastProtocol { ROKU_ECP, KODI_JSON_RPC, VLC_HTTP }
+
+data class NetworkCastDevice(
+    val name: String,
+    val host: String,
+    val port: Int,
+    val protocol: NetworkCastProtocol,
+    val description: String = "",
+    val authUser: String = "",
+    val authPassword: String = ""
+) {
+    val id: String get() = "${protocol.name}@$host:$port"
+}

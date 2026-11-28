@@ -207,7 +207,7 @@ fun AiScreen(
                         text = engineLabel,
                         color = if (cloudReady) TermiGreen else TermiPurple,
                         style = MaterialTheme.typography.labelMedium.copy(
-                            fontSize = 9.sp,
+                            fontSize = 12.sp,
                             letterSpacing = 0.7.sp
                         )
                     )
@@ -218,7 +218,7 @@ fun AiScreen(
                             "Free local rule engine. No key, no network. Cloud opt-in from CONFIG."
                         },
                         color = TermiMuted,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, lineHeight = 11.sp)
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
                     )
                 }
                 TermiPill(
@@ -255,7 +255,7 @@ fun AiScreen(
                 Text(
                     text = "No analytics. No ads. Commands are suggestions; auto-run never.",
                     color = TermiMuted,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
                 )
             }
         }
@@ -340,7 +340,7 @@ fun AiScreen(
                                 text = if (message.user) "YOU" else "TERMI",
                                 color = if (message.user) TermiCyan else TermiPurple,
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontSize = 7.sp,
+                                    fontSize = 10.sp,
                                     letterSpacing = 0.9.sp
                                 )
                             )
@@ -370,7 +370,7 @@ fun AiScreen(
                             text = message.text,
                             color = TermiText,
                             style = MaterialTheme.typography.bodySmall.copy(
-                                fontSize = 9.sp,
+                                fontSize = 12.sp,
                                 lineHeight = 15.sp
                             )
                         )
@@ -380,7 +380,7 @@ fun AiScreen(
                                 Text(
                                     text = "$ ${message.command}",
                                     color = TermiGreen,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp)
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp)
                                 )
                             }
                         }
@@ -401,7 +401,7 @@ fun AiScreen(
                         Text(
                             text = "TERMI // thinking...",
                             color = TermiMuted,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp)
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp)
                         )
                     }
                 }
@@ -413,7 +413,7 @@ fun AiScreen(
                 Text(
                     text = "CLOUD ENABLED BUT API KEY EMPTY // offline engine active. CONFIG > AI ENGINE me key add kijiye.",
                     color = TermiAmber,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, lineHeight = 11.sp)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
                 )
             }
         }

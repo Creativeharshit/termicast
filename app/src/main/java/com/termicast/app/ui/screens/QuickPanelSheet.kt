@@ -180,7 +180,7 @@ fun QuickPanelSheet(
                     Text(
                         text = "Real app state // native controls",
                         color = TermiMuted,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp)
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp)
                     )
                 }
                 TermiIconButton(
@@ -230,14 +230,14 @@ fun QuickPanelSheet(
                             text = "CAST SERVER",
                             color = TermiText,
                             style = MaterialTheme.typography.labelMedium.copy(
-                                fontSize = 9.sp,
+                                fontSize = 12.sp,
                                 letterSpacing = 0.8.sp
                             )
                         )
                         Text(
                             text = serverUrl ?: "OFFLINE // port ${settings.serverPort}",
                             color = serverColor,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -270,7 +270,7 @@ fun QuickPanelSheet(
                 Text(
                     text = "QR receiver + real DLNA renderers. No demo devices.",
                     color = TermiMuted,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
                 )
             }
 
@@ -289,7 +289,7 @@ fun QuickPanelSheet(
                             Text(
                                 text = current.title,
                                 color = TermiText,
-                                style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
+                                style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -297,7 +297,7 @@ fun QuickPanelSheet(
                                 text = if (playerState.isPlaying) "PLAYING" else "PAUSED",
                                 color = TermiCyan,
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontSize = 7.sp,
+                                    fontSize = 10.sp,
                                     letterSpacing = 0.7.sp
                                 )
                             )
@@ -343,7 +343,7 @@ fun QuickPanelSheet(
             Text(
                 text = "M1 real: Browser QR, DLNA/UPnP, Bluetooth handoff. Google Cast, AirPlay, Roku, Tizen, webOS, Fire TV and other adapters arrive in M2.",
                 color = TermiMuted,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, lineHeight = 11.sp)
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
             )
             Spacer(Modifier.height(7.dp))
             GlowLine(accent = TermiCyan.copy(alpha = 0.3f))
@@ -375,7 +375,7 @@ private fun QuickActionCard(
             text = action.label,
             color = TermiText,
             style = MaterialTheme.typography.labelSmall.copy(
-                fontSize = 8.sp,
+                fontSize = 11.sp,
                 letterSpacing = 0.5.sp
             ),
             maxLines = 1,
@@ -384,7 +384,7 @@ private fun QuickActionCard(
         Text(
             text = action.sub,
             color = TermiMuted,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 6.sp),
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )

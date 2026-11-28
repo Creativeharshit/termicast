@@ -236,7 +236,7 @@ fun QueueScreen(
                 Text(
                     text = "Queue ke ${queue.size} items remove honge. Library files delete nahi hongi.",
                     color = TermiMuted,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp, lineHeight = 16.sp)
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.sp)
                 )
             },
             confirmButton = {
@@ -297,7 +297,7 @@ private fun QueueRow(
         Text(
             text = (index + 1).toString().padStart(2, '0'),
             color = if (current) TermiCyan else TermiMuted.copy(alpha = 0.65f),
-            style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
+            style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
             modifier = Modifier.width(21.dp)
         )
         MediaThumb(
@@ -315,7 +315,7 @@ private fun QueueRow(
                 Text(
                     text = media.title,
                     color = if (current) TermiCyan else TermiText,
-                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -323,7 +323,7 @@ private fun QueueRow(
             Text(
                 text = "${media.displayDuration}  •  ${media.displaySize}",
                 color = TermiMuted,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp)
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
             )
         }
         Icon(

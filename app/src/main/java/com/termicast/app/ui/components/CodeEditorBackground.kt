@@ -100,7 +100,7 @@ fun CodeEditorBackground(modifier: Modifier = Modifier) {
                 Text(
                     text = line,
                     color = color,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 18.sp),
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 13.sp, lineHeight = 18.sp),
                     maxLines = 1,
                     overflow = TextOverflow.Clip
                 )

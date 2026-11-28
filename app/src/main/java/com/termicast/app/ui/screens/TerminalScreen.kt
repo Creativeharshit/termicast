@@ -236,7 +236,7 @@ fun TerminalScreen(
                     text = TERMINAL_BANNER.trimEnd(),
                     color = TermiGreen,
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = 9.sp,
+                        fontSize = 12.sp,
                         lineHeight = 11.sp,
                         letterSpacing = 0.2.sp
                     )
@@ -258,7 +258,7 @@ fun TerminalScreen(
                     text = "NATIVE SHELL // ${if (running) "PROCESS ALIVE" else "NOT RUNNING"}",
                     color = TermiMuted,
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = 7.sp,
+                        fontSize = 10.sp,
                         letterSpacing = 0.8.sp
                     ),
                     modifier = Modifier.weight(1f)
@@ -335,7 +335,7 @@ fun TerminalScreen(
                             TerminalLineKind.AI -> TermiPurple
                         },
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontSize = 9.sp,
+                            fontSize = 12.sp,
                             lineHeight = 15.sp,
                             letterSpacing = 0.15.sp
                         )

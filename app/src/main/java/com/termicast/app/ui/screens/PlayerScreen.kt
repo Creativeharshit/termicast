@@ -383,14 +383,14 @@ fun PlayerScreen(
                             Text(
                                 text = media.title,
                                 color = TermiText,
-                                style = MaterialTheme.typography.titleMedium.copy(fontSize = 11.sp),
+                                style = MaterialTheme.typography.titleMedium.copy(fontSize = 14.sp),
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
                                 text = "${media.bucket}  •  ${media.displayDuration}  •  ${media.displaySize}",
                                 color = TermiMuted,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp),
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -469,7 +469,7 @@ fun PlayerScreen(
                                     text = "BOOKMARK // ${formatDuration(bookmarkMs)}",
                                     color = TermiAmber,
                                     style = MaterialTheme.typography.labelSmall.copy(
-                                        fontSize = 8.sp,
+                                        fontSize = 11.sp,
                                         letterSpacing = 0.5.sp
                                     ),
                                     modifier = Modifier.weight(1f)
@@ -502,7 +502,7 @@ fun PlayerScreen(
                                 text = "A-B REPEAT",
                                 color = TermiAmber,
                                 style = MaterialTheme.typography.labelMedium.copy(
-                                    fontSize = 9.sp,
+                                    fontSize = 12.sp,
                                     letterSpacing = 0.7.sp
                                 ),
                                 modifier = Modifier.weight(1f)
@@ -513,7 +513,7 @@ fun PlayerScreen(
                         Text(
                             text = "${state.abStartMs?.let(::formatDuration) ?: "--:--"}  →  ${state.abEndMs?.let(::formatDuration) ?: "--:--"}",
                             color = TermiText,
-                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp)
+                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp)
                         )
                         Spacer(Modifier.height(7.dp))
                         TermiButton(
@@ -535,7 +535,7 @@ fun PlayerScreen(
                             Text(
                                 text = errorText,
                                 color = TermiRed,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                 modifier = Modifier.weight(1f)
                             )
                             TermiButton(
@@ -567,7 +567,7 @@ fun PlayerScreen(
                         Text(
                             text = "Queue empty. Files tab se media add kijiye.",
                             color = TermiMuted,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                             modifier = Modifier.weight(1f)
                         )
                         TermiButton(text = "Files", onClick = onOpenFiles)
@@ -595,14 +595,14 @@ fun PlayerScreen(
                             Text(
                                 text = item.title,
                                 color = TermiText,
-                                style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
+                                style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
                                 text = item.displayDuration,
                                 color = TermiMuted,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp)
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
                             )
                         }
                         Icon(Icons.Rounded.PlayArrow, null, tint = TermiCyan, modifier = Modifier.size(18.dp))
@@ -661,7 +661,7 @@ fun PlayerScreen(
                 Text(
                     text = "Playback stop hoga aur MediaStore se file delete hogi:\n\n${media.title}\n\nYe action undo nahi hota.",
                     color = TermiMuted,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp, lineHeight = 16.sp)
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.sp)
                 )
             },
             confirmButton = {
@@ -756,7 +756,7 @@ private fun PlayerOverlay(
                             text = if (state.isPlaying) "PLAYING" else "PAUSED",
                             color = TermiCyan,
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 7.sp,
+                                fontSize = 10.sp,
                                 letterSpacing = 0.8.sp
                             )
                         )
@@ -870,18 +870,18 @@ private fun PlayerOverlay(
                         Text(
                             text = formatDuration(current.toLong()),
                             color = TermiText,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp)
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
                         )
                         Text(
                             text = " / ${formatDuration(state.durationMs)}",
                             color = TermiMuted,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp)
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
                         )
                         Spacer(Modifier.weight(1f))
                         Text(
                             text = "${state.speed}x",
                             color = TermiCyan,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp)
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
                         )
                         Spacer(Modifier.width(7.dp))
                         Icon(
@@ -922,12 +922,12 @@ private fun QuickTool(
         Text(
             text = label,
             color = TermiText,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, letterSpacing = 0.6.sp)
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, letterSpacing = 0.6.sp)
         )
         Text(
             text = value,
             color = accent,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp),
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )

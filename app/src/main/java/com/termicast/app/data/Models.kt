@@ -49,7 +49,7 @@ data class TermiSettings(
     val searchWindowSec: Int = 10,
     val serverPort: Int = 8765,
     val includeHidden: Boolean = false,
-    val fontScale: Float = 1.25f,
+    val fontScale: Float = 1.4f,
     val logoScale: Float = 1f
 )
 

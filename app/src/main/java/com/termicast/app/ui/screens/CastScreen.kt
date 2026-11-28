@@ -36,6 +36,9 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Button
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -58,6 +61,7 @@ import com.termicast.app.cast.CastBadge
 import com.termicast.app.cast.CastMethodInfo
 import com.termicast.app.cast.CastServerState
 import com.termicast.app.cast.DlnaDevice
+import com.termicast.app.cast.NetworkCastDevice
 import com.termicast.app.data.TermiMedia
 import com.termicast.app.data.TermiSettings
 import com.termicast.app.ui.components.InfoRow
@@ -85,6 +89,10 @@ fun CastScreen(
     serverState: CastServerState,
     devices: List<DlnaDevice>,
     scanning: Boolean,
+    networkTargets: List<NetworkCastDevice>,
+    onIdentifyNetworkTarget: suspend (String, String, String) -> Result<NetworkCastDevice>,
+    onCastNetworkTarget: suspend (NetworkCastDevice) -> Result<Unit>,
+    onPauseNetworkTarget: suspend (NetworkCastDevice) -> Result<Unit>,
     currentMedia: TermiMedia?,
     library: List<TermiMedia>,
     onBack: () -> Unit,
@@ -104,6 +112,12 @@ fun CastScreen(
     var mediaMenu by remember { mutableStateOf(false) }
     var activeDevice by remember { mutableStateOf<DlnaDevice?>(null) }
     var castingLocation by remember { mutableStateOf<String?>(null) }
+    var hostInput by remember { mutableStateOf("") }
+    var networkUsername by remember { mutableStateOf("") }
+    var networkPassword by remember { mutableStateOf("") }
+    var identifyingHost by remember { mutableStateOf(false) }
+    var activeNetworkDevice by remember { mutableStateOf<NetworkCastDevice?>(null) }
+    var networkPaused by remember { mutableStateOf(false) }
     val serverOn = serverState is CastServerState.On
 
     LazyColumn(
@@ -114,7 +128,7 @@ fun CastScreen(
         item {
             TermiScreenTitle(
                 title = "Cast Deck",
-                subtitle = "Browser QR // real DLNA // Bluetooth",
+                subtitle = "Browser QR // DLNA // Roku // Kodi // VLC",
                 icon = Icons.Rounded.Cast,
                 accent = TermiGreen,
                 onBack = onBack,
@@ -142,7 +156,7 @@ fun CastScreen(
                             text = "LOCAL CAST SERVER",
                             color = TermiText,
                             style = MaterialTheme.typography.titleMedium.copy(
-                                fontSize = 11.sp,
+                                fontSize = 14.sp,
                                 letterSpacing = 0.9.sp
                             )
                         )
@@ -159,7 +173,7 @@ fun CastScreen(
                                 is CastServerState.Error -> TermiRed
                                 CastServerState.Off -> TermiMuted
                             },
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp)
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp)
                         )
                     }
                     TermiPill(
@@ -197,7 +211,7 @@ fun CastScreen(
                                     text = "SERVER OFF",
                                     color = TermiBase.copy(alpha = 0.55f),
                                     style = MaterialTheme.typography.labelSmall.copy(
-                                        fontSize = 8.sp,
+                                        fontSize = 11.sp,
                                         letterSpacing = 1.sp
                                     )
                                 )
@@ -210,7 +224,7 @@ fun CastScreen(
                             text = "BROWSER RECEIVER",
                             color = TermiGreen,
                             style = MaterialTheme.typography.labelMedium.copy(
-                                fontSize = 9.sp,
+                                fontSize = 12.sp,
                                 letterSpacing = 0.6.sp
                             )
                         )
@@ -218,7 +232,7 @@ fun CastScreen(
                         Text(
                             text = "Scan QR on a phone/tablet/TV browser connected to the same Wi-Fi. The receiver streams /media from this device.",
                             color = TermiMuted,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, lineHeight = 11.sp)
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
                         )
                         Spacer(Modifier.height(7.dp))
                         if (url != null) {
@@ -226,7 +240,7 @@ fun CastScreen(
                                 Text(
                                     text = url,
                                     color = TermiCyan,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                     maxLines = 2,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -282,14 +296,14 @@ fun CastScreen(
                                 text = "CAST MEDIA",
                                 color = TermiMuted,
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontSize = 7.sp,
+                                    fontSize = 10.sp,
                                     letterSpacing = 0.8.sp
                                 )
                             )
                             Text(
                                 text = currentMedia?.title ?: "No media selected",
                                 color = if (currentMedia != null) TermiText else TermiMuted,
-                                style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
+                                style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -310,7 +324,7 @@ fun CastScreen(
                                 Text(
                                     "CLEAR SELECTION",
                                     color = TermiMuted,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp)
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp)
                                 )
                             },
                             onClick = {
@@ -324,7 +338,7 @@ fun CastScreen(
                                     Text(
                                         item.title,
                                         color = TermiText,
-                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
+                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -354,14 +368,14 @@ fun CastScreen(
                             text = "SSDP DISCOVERY",
                             color = TermiText,
                             style = MaterialTheme.typography.labelMedium.copy(
-                                fontSize = 9.sp,
+                                fontSize = 12.sp,
                                 letterSpacing = 0.6.sp
                             )
                         )
                         Text(
                             text = "M-SEARCH multicast on 239.255.255.250:1900",
                             color = TermiMuted,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp)
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
                         )
                     }
                     if (scanning) {
@@ -383,7 +397,7 @@ fun CastScreen(
                             "No renderers yet. TV on kijiye, same Wi-Fi par rakhiye, phir SCAN DLNA dabaiye. Devices real discovery se aate hain."
                         },
                         color = TermiMuted,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp, lineHeight = 13.sp)
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 13.sp)
                     )
                 } else {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -402,7 +416,7 @@ fun CastScreen(
                                     Text(
                                         text = device.name,
                                         color = TermiText,
-                                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp),
+                                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -411,7 +425,7 @@ fun CastScreen(
                                             .filter { it.isNotBlank() }
                                             .joinToString(" • "),
                                         color = TermiMuted,
-                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 6.sp),
+                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -447,7 +461,7 @@ fun CastScreen(
                         Text(
                             text = "ACTIVE // ${activeDevice?.name}",
                             color = TermiGreen,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                             modifier = Modifier.weight(1f)
                         )
                         TermiButton(
@@ -470,13 +484,112 @@ fun CastScreen(
                 Text(
                     text = "Requires cast server ON + selected media. The phone serves the real file over HTTP; the renderer plays it.",
                     color = TermiMuted,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, lineHeight = 11.sp)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
                 )
             }
         }
 
         item {
-            SectionLabel(index = "02", title = "Bluetooth / system handoff", accent = TermiCyan)
+            SectionLabel(index = "02", title = "Roku / Kodi / VLC network control", accent = TermiCyan)
+        }
+        item {
+            TermiGlassCard(accent = TermiCyan) {
+                Text("ADD DEVICE BY IP", color = TermiText, style = MaterialTheme.typography.labelMedium)
+                Text("Same Wi-Fi/LAN par TV/player ka IP enter karein. Roku ECP, Kodi JSON-RPC aur VLC HTTP endpoints probe honge.", color = TermiMuted, style = MaterialTheme.typography.labelSmall)
+                Spacer(Modifier.height(6.dp))
+                OutlinedTextField(
+                    value = hostInput,
+                    onValueChange = { hostInput = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    placeholder = { Text("192.168.1.100") },
+                    label = { Text("Device IP / hostname") }
+                )
+                OutlinedTextField(
+                    value = networkUsername,
+                    onValueChange = { networkUsername = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    placeholder = { Text("Optional username") },
+                    label = { Text("Remote-control username") }
+                )
+                OutlinedTextField(
+                    value = networkPassword,
+                    onValueChange = { networkPassword = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    placeholder = { Text("Optional HTTP password") },
+                    label = { Text("Remote-control password (if configured)") }
+                )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End) {
+                    TermiButton(
+                        text = if (identifyingHost) "..." else "Probe",
+                        onClick = {
+                            scope.launch {
+                                identifyingHost = true
+                                val result = onIdentifyNetworkTarget(hostInput, networkUsername, networkPassword)
+                                result.onSuccess { onSnackbar("Detected ${it.name} // ${it.protocol.name}") }
+                                    .onFailure { onSnackbar(it.message ?: "No supported endpoint") }
+                                identifyingHost = false
+                            }
+                        },
+                        accent = TermiCyan,
+                        enabled = hostInput.isNotBlank() && !identifyingHost
+                    )
+                }
+                if (networkTargets.isEmpty()) {
+                    Text("No Roku/Kodi/VLC endpoint added yet.", color = TermiMuted, style = MaterialTheme.typography.labelSmall)
+                } else {
+                    networkTargets.forEach { target ->
+                        Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(target.name, color = TermiText, style = MaterialTheme.typography.labelMedium)
+                                Text("${target.protocol.name} // ${target.host}:${target.port}", color = TermiMuted, style = MaterialTheme.typography.labelSmall)
+                            }
+                            TermiButton(
+                                text = if (castingLocation == target.id) "..." else "Cast",
+                                onClick = {
+                                    scope.launch {
+                                        castingLocation = target.id
+                                        onCastNetworkTarget(target).onSuccess {
+                                            activeNetworkDevice = target
+                                            networkPaused = false
+                                            onSnackbar("Cast command sent to ${target.name}")
+                                        }.onFailure { onSnackbar("Protocol error: ${it.message ?: "unknown"}") }
+                                        castingLocation = null
+                                    }
+                                },
+                                accent = TermiGreen,
+                                enabled = serverOn && currentMedia != null && castingLocation == null
+                            )
+                        }
+                    }
+                }
+                activeNetworkDevice?.let { active ->
+                    Spacer(Modifier.height(5.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("ACTIVE // ${active.name}", color = TermiGreen, style = MaterialTheme.typography.labelSmall, modifier = Modifier.weight(1f))
+                        TermiButton(
+                            text = if (networkPaused) "Resume" else "Pause",
+                            onClick = {
+                                scope.launch {
+                                    onPauseNetworkTarget(active).onSuccess {
+                                        networkPaused = !networkPaused
+                                        onSnackbar(if (networkPaused) "Playback paused" else "Playback toggled")
+                                    }.onFailure { onSnackbar("Control failed: ${it.message ?: "unknown"}") }
+                                }
+                            },
+                            accent = TermiAmber
+                        )
+                    }
+                }
+                Text("Roku requires Roku Media Player channel; Kodi requires HTTP control enabled; VLC requires its web interface. Enter the remote-control password above if the target has HTTP authentication enabled.", color = TermiMuted, style = MaterialTheme.typography.labelSmall)
+            }
+        }
+
+        item {
+            SectionLabel(index = "03", title = "Bluetooth / system handoff", accent = TermiCyan)
         }
 
         item {
@@ -488,12 +601,12 @@ fun CastScreen(
                         Text(
                             text = "SYSTEM SHARE",
                             color = TermiText,
-                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 9.sp)
+                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp)
                         )
                         Text(
                             text = "Bluetooth / nearby / file transfer targets",
                             color = TermiMuted,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp)
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
                         )
                     }
                     TermiButton(
@@ -507,13 +620,13 @@ fun CastScreen(
                 Text(
                     text = "Android share sheet handles Bluetooth file handoff. A2DP audio routing is controlled by the system, not a fake in-app toggle.",
                     color = TermiMuted,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, lineHeight = 11.sp)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
                 )
             }
         }
 
         item {
-            SectionLabel(index = "03", title = "protocol matrix", accent = TermiGreen)
+            SectionLabel(index = "04", title = "protocol matrix", accent = TermiGreen)
         }
 
         item {
@@ -521,7 +634,8 @@ fun CastScreen(
                 InfoRow("browser qr", "READY", accent = TermiGreen)
                 InfoRow("dlna / upnp", "READY", accent = TermiGreen)
                 InfoRow("bluetooth", "SYSTEM", accent = TermiCyan)
-                InfoRow("other adapters", "M2", accent = TermiAmber)
+                InfoRow("Roku ECP / Kodi JSON-RPC / VLC HTTP", "ADAPTERS", accent = TermiGreen)
+                InfoRow("Google Cast / AirPlay / Miracast / Tizen / webOS", "NOT BUILT", accent = TermiAmber)
             }
         }
 
@@ -539,9 +653,9 @@ fun CastScreen(
 
         item {
             Text(
-                text = "No fake devices. Only Browser QR, DLNA and Bluetooth are real in M1. Google Cast, AirPlay, Miracast, Roku, Fire TV, Android TV, Tizen, webOS, DIAL, Kodi, VLC and WebRTC adapters are scheduled for M2.",
+                text = "Browser QR, DLNA / UPnP, Roku ECP, Kodi JSON-RPC and VLC HTTP adapters are included. Roku/Kodi/VLC devices are added by IP probe. Google Cast, AirPlay, Miracast, Fire TV ADB, Samsung Tizen, LG webOS and WebRTC remain unimplemented.",
                 color = TermiMuted,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp, lineHeight = 11.sp)
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
             )
         }
     }
@@ -571,7 +685,7 @@ private fun ProtocolCard(
             Text(
                 text = method.name,
                 color = if (method.enabled) TermiText else TermiMuted,
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 8.sp),
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.sp),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
@@ -582,7 +696,7 @@ private fun ProtocolCard(
         Text(
             text = method.description,
             color = TermiMuted,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 6.sp, lineHeight = 9.sp),
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 9.sp),
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
@@ -593,18 +707,18 @@ private fun castMethods(): List<CastMethodInfo> {
     return listOf(
         CastMethodInfo("browser", "Browser QR", "Local HTTP receiver", CastBadge.READY, true),
         CastMethodInfo("dlna", "DLNA / UPnP", "SSDP + SOAP AVTransport", CastBadge.READY, true),
-        CastMethodInfo("bt", "Bluetooth", "System share handoff", CastBadge.SYSTEM, true),
+        CastMethodInfo("bt", "Android share", "System share handoff", CastBadge.SYSTEM, true),
         CastMethodInfo("cast", "Google Cast", "Cast SDK adapter", CastBadge.UNAVAILABLE, false),
         CastMethodInfo("airplay", "AirPlay", "RAOP / AirPlay 2", CastBadge.UNAVAILABLE, false),
         CastMethodInfo("miracast", "Miracast", "Wi-Fi Display handoff", CastBadge.UNAVAILABLE, false),
-        CastMethodInfo("roku", "Roku ECP", "ECP + DIAL", CastBadge.UNAVAILABLE, false),
+        CastMethodInfo("roku", "Roku ECP", "HTTP ECP control", CastBadge.READY, true),
         CastMethodInfo("firetv", "Fire TV", "ADB / DIAL adapter", CastBadge.UNAVAILABLE, false),
         CastMethodInfo("androidtv", "Android TV", "Remote service", CastBadge.UNAVAILABLE, false),
         CastMethodInfo("tizen", "Samsung Tizen", "WebSocket remote", CastBadge.UNAVAILABLE, false),
         CastMethodInfo("webos", "LG webOS", "SSAP WebSocket", CastBadge.UNAVAILABLE, false),
         CastMethodInfo("dial", "DIAL", "Discovery + launch", CastBadge.UNAVAILABLE, false),
-        CastMethodInfo("kodi", "Kodi", "JSON-RPC", CastBadge.UNAVAILABLE, false),
-        CastMethodInfo("vlc", "VLC", "HTTP + RC", CastBadge.UNAVAILABLE, false),
+        CastMethodInfo("kodi", "Kodi", "JSON-RPC HTTP", CastBadge.READY, true),
+        CastMethodInfo("vlc", "VLC", "HTTP remote control", CastBadge.READY, true),
         CastMethodInfo("webrtc", "WebRTC", "Mirror transport", CastBadge.UNAVAILABLE, false)
     )
 }

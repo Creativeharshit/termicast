@@ -144,7 +144,7 @@ fun SplashScreen(
                 text = "NATIVE CAST // MEDIA // SHELL",
                 color = TermiCyan,
                 style = MaterialTheme.typography.labelMedium.copy(
-                    fontSize = 9.sp,
+                    fontSize = 12.sp,
                     letterSpacing = 2.4.sp
                 ),
                 textAlign = TextAlign.Center
@@ -161,14 +161,14 @@ fun SplashScreen(
                         Text(
                             text = "[${(index + 1).toString().padStart(2, '0')}]",
                             color = TermiGreen.copy(alpha = 0.85f),
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp)
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp)
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(
                             text = line,
                             color = TermiMuted,
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 8.sp,
+                                fontSize = 11.sp,
                                 letterSpacing = 0.4.sp
                             )
                         )
@@ -190,7 +190,7 @@ fun SplashScreen(
                     text = "OFFLINE-FIRST // GPLv3 // v1.0.0",
                     color = TermiMuted,
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = 8.sp,
+                        fontSize = 11.sp,
                         letterSpacing = 1.1.sp
                     )
                 )
@@ -200,7 +200,7 @@ fun SplashScreen(
                 text = "TAP TO SKIP",
                 color = TermiCyan.copy(alpha = 0.55f),
                 style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 7.sp,
+                    fontSize = 10.sp,
                     letterSpacing = 1.4.sp
                 )
             )

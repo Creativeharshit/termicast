@@ -122,7 +122,7 @@ fun TermiHeader(
                             text = serverLabel,
                             color = serverColor,
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 7.sp,
+                                fontSize = 10.sp,
                                 letterSpacing = 0.4.sp
                             ),
                             maxLines = 1,
@@ -132,7 +132,7 @@ fun TermiHeader(
                         Text(
                             text = "  •  v1.0.0",
                             color = TermiMuted,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 7.sp),
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                             maxLines = 1
                         )
                     }

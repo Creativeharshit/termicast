@@ -47,7 +47,7 @@ class SettingsRepository(
                 searchWindowSec = prefs[Keys.searchWindow] ?: 10,
                 serverPort = prefs[Keys.serverPort] ?: 8765,
                 includeHidden = prefs[Keys.includeHidden] ?: false,
-                fontScale = (prefs[Keys.fontScale] ?: 1.25f).coerceIn(0.7f, 1.6f),
+                fontScale = (prefs[Keys.fontScale] ?: 1.4f).coerceIn(0.9f, 1.8f),
                 logoScale = (prefs[Keys.logoScale] ?: 1f).coerceIn(0.6f, 2.0f)
             )
         }
@@ -72,7 +72,7 @@ class SettingsRepository(
 
     suspend fun setIncludeHidden(value: Boolean) = dataStore.edit { it[Keys.includeHidden] = value }
 
-    suspend fun setFontScale(value: Float) = dataStore.edit { it[Keys.fontScale] = value.coerceIn(0.7f, 1.6f) }
+    suspend fun setFontScale(value: Float) = dataStore.edit { it[Keys.fontScale] = value.coerceIn(0.9f, 1.8f) }
 
     suspend fun setLogoScale(value: Float) = dataStore.edit { it[Keys.logoScale] = value.coerceIn(0.6f, 2.0f) }
 }

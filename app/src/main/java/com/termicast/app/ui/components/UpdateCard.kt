@@ -55,7 +55,7 @@ fun UpdateCard(
                     text = info.title.ifBlank { "Update available" },
                     color = TermiText,
                     style = MaterialTheme.typography.labelMedium.copy(
-                        fontSize = 10.sp,
+                        fontSize = 13.sp,
                         letterSpacing = 0.7.sp
                     ),
                     maxLines = 1,
@@ -65,7 +65,7 @@ fun UpdateCard(
                     text = "NEW VERSION ${info.version}",
                     color = TermiGreen,
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = 7.sp,
+                        fontSize = 10.sp,
                         letterSpacing = 0.7.sp
                     )
                 )
@@ -90,7 +90,7 @@ fun UpdateCard(
                 text = info.notes,
                 color = TermiMuted,
                 style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 7.5.sp,
+                    fontSize = 10.sp,
                     lineHeight = 11.sp
                 ),
                 maxLines = 6,
@@ -124,7 +124,7 @@ fun UpdateCard(
         Text(
             text = "Real GitHub Releases check. No fake update. No auto-install.",
             color = TermiMuted,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 6.5.sp, lineHeight = 9.sp)
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 9.sp)
         )
     }
 }

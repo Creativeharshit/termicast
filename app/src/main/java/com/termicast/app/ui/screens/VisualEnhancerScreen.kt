@@ -195,7 +195,7 @@ fun VisualEnhancerScreen(
                     text = if (demo) "PROCEDURAL // NOT MEDIA" else "CURRENT VIDEO // REAL EFFECTS",
                     color = if (demo) TermiAmber else TermiGreen,
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = 7.sp,
+                        fontSize = 10.sp,
                         letterSpacing = 0.8.sp
                     )
                 )
@@ -203,7 +203,7 @@ fun VisualEnhancerScreen(
                     text = "HOLD PREVIEW TO COMPARE ORIGINAL",
                     color = TermiMuted,
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = 7.sp,
+                        fontSize = 10.sp,
                         letterSpacing = 0.5.sp
                     )
                 )
@@ -218,7 +218,7 @@ fun VisualEnhancerScreen(
                 text = if (demo) "DEMO MODE // effects are not applied to player" else "LIVE MODE // effects apply immediately",
                 color = if (demo) TermiAmber else TermiGreen,
                 style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 8.sp,
+                    fontSize = 11.sp,
                     letterSpacing = 0.6.sp
                 ),
                 modifier = Modifier.weight(1f)
@@ -273,7 +273,7 @@ fun VisualEnhancerScreen(
                             text = preset.name,
                             color = if (active) preset.accent else TermiText,
                             style = MaterialTheme.typography.labelMedium.copy(
-                                fontSize = 9.sp,
+                                fontSize = 12.sp,
                                 letterSpacing = 0.5.sp
                             ),
                             maxLines = 1,
@@ -293,7 +293,7 @@ fun VisualEnhancerScreen(
                         text = preset.tag,
                         color = preset.accent.copy(alpha = 0.8f),
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontSize = 7.sp,
+                            fontSize = 10.sp,
                             letterSpacing = 1.sp
                         )
                     )
@@ -302,7 +302,7 @@ fun VisualEnhancerScreen(
                         text = preset.description,
                         color = TermiMuted,
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontSize = 7.sp,
+                            fontSize = 10.sp,
                             lineHeight = 10.sp
                         ),
                         maxLines = 2,
@@ -441,7 +441,7 @@ private fun DemoFrame(
                 text = "PROCEDURAL // NOT MEDIA",
                 color = TermiAmber,
                 style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 7.sp,
+                    fontSize = 10.sp,
                     letterSpacing = 1.2.sp
                 )
             )
@@ -450,7 +450,7 @@ private fun DemoFrame(
             text = preset.tag,
             color = preset.accent,
             style = MaterialTheme.typography.labelMedium.copy(
-                fontSize = 8.sp,
+                fontSize = 11.sp,
                 letterSpacing = 1.2.sp
             ),
             modifier = Modifier
