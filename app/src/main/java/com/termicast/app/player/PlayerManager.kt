@@ -122,7 +122,7 @@ class PlayerManager {
             builder.setSubtitleConfigurations(
                 listOf(
                     ExoMediaItem.SubtitleConfiguration.Builder(subtitle)
-                        .setMimeType(MimeTypes.APPLICATION_SUBRIP)
+                        .setMimeType(subtitleMimeType(subtitle))
                         .setLanguage("und")
                         .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
                         .build()
@@ -143,6 +143,15 @@ class PlayerManager {
             )
         }
         PlaybackService.start(appContext)
+    }
+
+    private fun subtitleMimeType(uri: Uri): String {
+        val name = uri.lastPathSegment.orEmpty().lowercase()
+        return when {
+            name.endsWith(".vtt") -> MimeTypes.TEXT_VTT
+            name.endsWith(".srt") -> MimeTypes.APPLICATION_SUBRIP
+            else -> MimeTypes.APPLICATION_SUBRIP
+        }
     }
 
     fun togglePlayPause() {

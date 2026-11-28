@@ -47,7 +47,7 @@ class SettingsRepository(
                 searchWindowSec = prefs[Keys.searchWindow] ?: 10,
                 serverPort = prefs[Keys.serverPort] ?: 8765,
                 includeHidden = prefs[Keys.includeHidden] ?: false,
-                fontScale = (prefs[Keys.fontScale] ?: 1f).coerceIn(0.7f, 1.6f),
+                fontScale = (prefs[Keys.fontScale] ?: 1.25f).coerceIn(0.7f, 1.6f),
                 logoScale = (prefs[Keys.logoScale] ?: 1f).coerceIn(0.6f, 2.0f)
             )
         }
