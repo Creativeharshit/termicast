@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Button
@@ -73,6 +74,7 @@ import com.termicast.app.ui.theme.TermiBlue
 import com.termicast.app.ui.theme.TermiCyan
 import com.termicast.app.ui.theme.TermiGlass
 import com.termicast.app.ui.theme.TermiGlassSoft
+import com.termicast.app.ui.theme.TermiGreen
 import com.termicast.app.ui.theme.TermiMuted
 import com.termicast.app.ui.theme.TermiText
 import kotlinx.coroutines.delay
@@ -616,7 +618,7 @@ fun TermiScreenTitle(
     ) {
         if (onBack != null) {
             TermiIconButton(
-                icon = androidx.compose.material.icons.rounded.ArrowBack,
+                icon = Icons.Rounded.ArrowBack,
                 contentDescription = "Back",
                 onClick = onBack,
                 size = 34.dp,

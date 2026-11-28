@@ -6,6 +6,7 @@ import android.media.audiofx.LoudnessEnhancer
 import android.net.Uri
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
+import androidx.media3.common.Effect
 import androidx.media3.common.MediaItem as ExoMediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.MimeTypes
@@ -14,7 +15,6 @@ import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.Tracks
 import androidx.media3.common.VideoSize
 import androidx.media3.effect.Contrast
-import androidx.media3.effect.Effect
 import androidx.media3.effect.HslAdjustment
 import androidx.media3.effect.Presentation
 import androidx.media3.effect.RgbAdjustment
@@ -112,10 +112,10 @@ class PlayerManager {
         currentMedia = media
         val builder = ExoMediaItem.Builder()
             .setUri(Uri.parse(media.uri))
+            .setMimeType(media.mimeType)
             .setMediaMetadata(
                 MediaMetadata.Builder()
                     .setTitle(media.title)
-                    .setMimeType(media.mimeType)
                     .build()
             )
         subtitleUri?.let { subtitle ->
