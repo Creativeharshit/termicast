@@ -67,8 +67,13 @@ class DlnaController {
             .post(body.toRequestBody("text/xml; charset=utf-8".toMediaType()))
             .build()
         client.newCall(request).execute().use { response ->
+            val payload = response.body?.string().orEmpty()
             if (!response.isSuccessful) {
-                error("DLNA $action failed: HTTP ${response.code}")
+                error("DLNA $action failed: HTTP ${response.code} ${payload.take(300)}")
+            }
+            // UPnP SOAP faults can arrive with HTTP 200; treat them as real failures, never fake success.
+            if (payload.contains("<errorCode", ignoreCase = true) || payload.contains("UPnPError", ignoreCase = true) || payload.contains("<fault", ignoreCase = true)) {
+                error("DLNA $action rejected by renderer: ${payload.take(300)}")
             }
         }
     }
@@ -94,7 +99,7 @@ class DlnaController {
                 xmlns:upnp="urn:schemas-upnp-org:metadata-1-0/upnp/">
               <item id="1" parentID="0" restricted="1">
                 <dc:title>${xmlEscape(title)}</dc:title>
-                <upnp:class>object.item.videoItem</upnp:class>
+                <upnp:class>${if (mimeType.startsWith("audio/", ignoreCase = true)) "object.item.audioItem.musicTrack" else "object.item.videoItem"}</upnp:class>
                 <res protocolInfo="http-get:*:${xmlEscape(mimeType)}:*">${xmlEscape(mediaUrl)}</res>
               </item>
             </DIDL-Lite>
