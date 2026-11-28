@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.Flow
@@ -25,6 +26,8 @@ class SettingsRepository(
         val searchWindow = intPreferencesKey("search_window")
         val serverPort = intPreferencesKey("server_port")
         val includeHidden = booleanPreferencesKey("include_hidden")
+        val fontScale = floatPreferencesKey("font_scale")
+        val logoScale = floatPreferencesKey("logo_scale")
     }
 
     val settings: Flow<TermiSettings> = dataStore.data
@@ -43,7 +46,9 @@ class SettingsRepository(
                 aiApiKey = prefs[Keys.aiApiKey] ?: "",
                 searchWindowSec = prefs[Keys.searchWindow] ?: 10,
                 serverPort = prefs[Keys.serverPort] ?: 8765,
-                includeHidden = prefs[Keys.includeHidden] ?: false
+                includeHidden = prefs[Keys.includeHidden] ?: false,
+                fontScale = (prefs[Keys.fontScale] ?: 1f).coerceIn(0.7f, 1.6f),
+                logoScale = (prefs[Keys.logoScale] ?: 1f).coerceIn(0.6f, 2.0f)
             )
         }
 
@@ -66,4 +71,8 @@ class SettingsRepository(
     suspend fun setServerPort(value: Int) = dataStore.edit { it[Keys.serverPort] = value }
 
     suspend fun setIncludeHidden(value: Boolean) = dataStore.edit { it[Keys.includeHidden] = value }
+
+    suspend fun setFontScale(value: Float) = dataStore.edit { it[Keys.fontScale] = value.coerceIn(0.7f, 1.6f) }
+
+    suspend fun setLogoScale(value: Float) = dataStore.edit { it[Keys.logoScale] = value.coerceIn(0.6f, 2.0f) }
 }

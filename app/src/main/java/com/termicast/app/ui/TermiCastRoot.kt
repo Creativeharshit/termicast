@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -28,7 +29,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.termicast.app.AppGraph
 import com.termicast.app.ai.AiContext
@@ -287,6 +290,15 @@ fun TermiCastRoot() {
         backToMain()
     }
 
+    val baseDensity = LocalDensity.current
+    val scaledDensity = remember(baseDensity, settings.fontScale) {
+        Density(
+            density = baseDensity.density,
+            fontScale = baseDensity.fontScale * settings.fontScale.coerceIn(0.7f, 1.6f)
+        )
+    }
+
+    CompositionLocalProvider(LocalDensity provides scaledDensity) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -494,6 +506,12 @@ fun TermiCastRoot() {
                             onGridView = { value ->
                                 scope.launch { AppGraph.settings.setGridView(value) }
                             },
+                            onFontScale = { value ->
+                                scope.launch { AppGraph.settings.setFontScale(value) }
+                            },
+                            onLogoScale = { value ->
+                                scope.launch { AppGraph.settings.setLogoScale(value) }
+                            },
                             onServerPort = { value ->
                                 scope.launch { AppGraph.settings.setServerPort(value) }
                             },
@@ -600,5 +618,6 @@ fun TermiCastRoot() {
                 onOpenCast = { tab = TermiTab.CAST }
             )
         }
+    }
     }
 }

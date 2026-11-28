@@ -48,7 +48,9 @@ data class TermiSettings(
     val aiApiKey: String = "",
     val searchWindowSec: Int = 10,
     val serverPort: Int = 8765,
-    val includeHidden: Boolean = false
+    val includeHidden: Boolean = false,
+    val fontScale: Float = 1f,
+    val logoScale: Float = 1f
 )
 
 fun formatDuration(ms: Long): String {

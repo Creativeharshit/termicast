@@ -29,9 +29,11 @@ import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.FormatSize
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.SmartToy
@@ -43,6 +45,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,6 +55,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -69,8 +74,12 @@ import com.termicast.app.ui.components.TermiChip
 import com.termicast.app.ui.components.TermiGlassCard
 import com.termicast.app.ui.components.TermiPill
 import com.termicast.app.ui.components.TermiScreenTitle
+import com.termicast.app.ui.components.TermiSlider
 import com.termicast.app.ui.components.TermiSwitchRow
 import com.termicast.app.ui.components.TermiTextField
+import com.termicast.app.ui.components.UpdateCard
+import com.termicast.app.data.UpdateChecker
+import com.termicast.app.data.UpdateInfo
 import com.termicast.app.ui.theme.TermiAmber
 import com.termicast.app.ui.theme.TermiCyan
 import com.termicast.app.ui.theme.TermiGreen
@@ -100,6 +109,8 @@ fun SettingsScreen(
     onLogoVariant: (String) -> Unit,
     onAnimations: (Boolean) -> Unit,
     onGridView: (Boolean) -> Unit,
+    onFontScale: (Float) -> Unit,
+    onLogoScale: (Float) -> Unit,
     onServerPort: (Int) -> Unit,
     onAiCloud: (Boolean) -> Unit,
     onAiBaseUrl: (String) -> Unit,
@@ -115,6 +126,7 @@ fun SettingsScreen(
     modifier: Modifier = Modifier
 ) {
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     var portText by remember(settings.serverPort) { mutableStateOf(settings.serverPort.toString()) }
     var baseUrl by remember(settings.aiBaseUrl) { mutableStateOf(settings.aiBaseUrl) }
     var model by remember(settings.aiModel) { mutableStateOf(settings.aiModel) }
@@ -123,6 +135,8 @@ fun SettingsScreen(
     var testBusy by remember { mutableStateOf(false) }
     var testResult by remember { mutableStateOf<String?>(null) }
     var clearTarget by remember { mutableStateOf<String?>(null) }
+    var updateInfo by remember { mutableStateOf<UpdateInfo?>(null) }
+    var checkingUpdate by remember { mutableStateOf(false) }
 
     val serverLabel = when (serverState) {
         is CastServerState.On -> "ONLINE // ${serverState.ip}:${serverState.port}"
@@ -241,6 +255,24 @@ fun SettingsScreen(
                     checked = settings.gridView,
                     onCheckedChange = onGridView,
                     accent = TermiCyan
+                )
+                Spacer(Modifier.height(9.dp))
+                TermiSlider(
+                    label = "App logo size",
+                    value = settings.logoScale,
+                    valueRange = 0.6f..2.0f,
+                    onValueChange = onLogoScale,
+                    accent = TermiPurple,
+                    valueLabel = "${(settings.logoScale * 100).toInt()}%"
+                )
+                Spacer(Modifier.height(4.dp))
+                TermiSlider(
+                    label = "Font size",
+                    value = settings.fontScale,
+                    valueRange = 0.7f..1.6f,
+                    onValueChange = onFontScale,
+                    accent = TermiCyan,
+                    valueLabel = "${(settings.fontScale * 100).toInt()}%"
                 )
             }
         }
@@ -551,6 +583,38 @@ fun SettingsScreen(
                     icon = Icons.Rounded.Refresh,
                     modifier = Modifier.fillMaxWidth()
                 )
+                Spacer(Modifier.height(8.dp))
+                TermiButton(
+                    text = if (checkingUpdate) "Checking update..." else "Check for updates",
+                    onClick = {
+                        if (!checkingUpdate) {
+                            checkingUpdate = true
+                            scope.launch {
+                                updateInfo = UpdateChecker.checkLatest(currentVersion = BuildConfig.VERSION_NAME)
+                                checkingUpdate = false
+                                if (updateInfo == null) {
+                                    onSnackbar("No newer real release found")
+                                }
+                            }
+                        }
+                    },
+                    accent = TermiGreen,
+                    icon = Icons.Rounded.SystemUpdate,
+                    enabled = !checkingUpdate,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                updateInfo?.let { info ->
+                    Spacer(Modifier.height(8.dp))
+                    UpdateCard(
+                        info = info,
+                        onDownload = {
+                            val url = info.downloadUrl ?: info.htmlUrl
+                            openUrl(context, url)
+                        },
+                        onOpenRepo = { openUrl(context, UpdateChecker.REPO_URL) },
+                        onDismiss = { updateInfo = null }
+                    )
+                }
             }
         }
     }
@@ -602,6 +666,15 @@ fun SettingsScreen(
             dismissButton = {
                 TermiButton(text = "Cancel", onClick = { clearTarget = null })
             }
+        )
+    }
+}
+
+private fun openUrl(context: android.content.Context, url: String) {
+    if (url.isBlank()) return
+    runCatching {
+        context.startActivity(
+            Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         )
     }
 }

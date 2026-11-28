@@ -91,7 +91,7 @@ fun TermiHeader(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 TermiLogo(
-                    size = 30.dp,
+                    size = 30.dp * settings.logoScale.coerceIn(0.6f, 2.0f),
                     variant = settings.logoVariant,
                     animated = settings.animationsEnabled
                 )
