@@ -336,7 +336,7 @@ fun RadarSheet(
                             "Abhi koi DLNA renderer nahi mila. TV same Wi-Fi par on kijiye, phir SCAN LAN dabaiye. TermiCast demo devices kabhi nahi banata."
                         },
                         color = TermiMuted,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 13.sp)
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 15.sp)
                     )
                 }
             } else {
@@ -386,7 +386,7 @@ fun RadarSheet(
             Text(
                 text = "Radar blips sirf real discovered devices ke liye draw hote hain. No mock devices, no fake signal strength.",
                 color = TermiMuted,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
             )
         }
     }

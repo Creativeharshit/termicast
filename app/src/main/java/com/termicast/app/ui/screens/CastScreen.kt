@@ -232,7 +232,7 @@ fun CastScreen(
                         Text(
                             text = "Scan QR on a phone/tablet/TV browser connected to the same Wi-Fi. The receiver streams /media from this device.",
                             color = TermiMuted,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
                         )
                         Spacer(Modifier.height(7.dp))
                         if (url != null) {
@@ -397,7 +397,7 @@ fun CastScreen(
                             "No renderers yet. TV on kijiye, same Wi-Fi par rakhiye, phir SCAN DLNA dabaiye. Devices real discovery se aate hain."
                         },
                         color = TermiMuted,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 13.sp)
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 15.sp)
                     )
                 } else {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -484,7 +484,7 @@ fun CastScreen(
                 Text(
                     text = "Requires cast server ON + selected media. The phone serves the real file over HTTP; the renderer plays it.",
                     color = TermiMuted,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
                 )
             }
         }
@@ -620,7 +620,7 @@ fun CastScreen(
                 Text(
                     text = "Android share sheet handles Bluetooth file handoff. A2DP audio routing is controlled by the system, not a fake in-app toggle.",
                     color = TermiMuted,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
                 )
             }
         }
@@ -655,7 +655,7 @@ fun CastScreen(
             Text(
                 text = "Browser QR, DLNA / UPnP, Roku ECP, Kodi JSON-RPC, VLC HTTP and AirPlay (v1 video) adapters are included. Devices are added by IP probe. Google Cast, Miracast, Fire TV ADB, Samsung Tizen, LG webOS and WebRTC remain unimplemented.",
                 color = TermiMuted,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
             )
         }
     }
@@ -696,7 +696,7 @@ private fun ProtocolCard(
         Text(
             text = method.description,
             color = TermiMuted,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 9.sp),
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp),
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )

@@ -343,7 +343,7 @@ fun QuickPanelSheet(
             Text(
                 text = "M1 real: Browser QR, DLNA/UPnP, Bluetooth handoff. Google Cast, AirPlay, Roku, Tizen, webOS, Fire TV and other adapters arrive in M2.",
                 color = TermiMuted,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
             )
             Spacer(Modifier.height(7.dp))
             GlowLine(accent = TermiCyan.copy(alpha = 0.3f))

@@ -38,7 +38,7 @@ data class AiContext(
     val recentTitles: List<String>,
     val serverUrl: String?,
     val dlnaCount: Int,
-    val version: String = "1.1.0"
+    val version: String = "1.1.1"
 ) {
     companion object {
         fun from(

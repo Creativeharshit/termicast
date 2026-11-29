@@ -198,7 +198,7 @@ fun FilesScreen(
                             Text(
                                 text = "Android 13+ needs READ_MEDIA_VIDEO and READ_MEDIA_AUDIO. TermiCast scans on-device only.",
                                 color = TermiMuted,
-                                style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 14.sp)
+                                style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 16.sp)
                             )
                         }
                     }
@@ -437,7 +437,7 @@ fun FilesScreen(
                     Text(
                         text = target.uri,
                         color = TermiMuted,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 12.sp),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp),
                         maxLines = 4,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -521,7 +521,7 @@ private fun MediaCard(
                 Text(
                     text = media.title,
                     color = TermiText,
-                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp, lineHeight = 13.sp),
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp, lineHeight = 15.sp),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )

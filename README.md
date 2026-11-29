@@ -24,7 +24,7 @@ Release APK application id: `com.termicast.app`
 
 If an older TermiCast build is already installed, uninstall it once before installing
 this build. Older CI APKs used a temporary debug signing key, so Android may reject an
-in-place update. From version `1.1.0` onward the project uses the stable sideload key in
+in-place update. From version `1.1.1` onward the project uses the stable sideload key in
 `keystore/termicast.jks`, so future builds can update in place.
 
 Debug builds use the separate application id `com.termicast.app.debug` and are labelled

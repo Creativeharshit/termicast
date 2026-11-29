@@ -407,7 +407,7 @@ fun TermiSwitchRow(
                 Text(
                     text = description,
                     color = TermiMuted,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 12.sp)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp)
                 )
             }
         }

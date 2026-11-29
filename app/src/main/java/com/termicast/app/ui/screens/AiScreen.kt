@@ -218,7 +218,7 @@ fun AiScreen(
                             "Free local rule engine. No key, no network. Cloud opt-in from CONFIG."
                         },
                         color = TermiMuted,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
                     )
                 }
                 TermiPill(
@@ -413,7 +413,7 @@ fun AiScreen(
                 Text(
                     text = "CLOUD ENABLED BUT API KEY EMPTY // offline engine active. CONFIG > AI ENGINE me key add kijiye.",
                     color = TermiAmber,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
                 )
             }
         }

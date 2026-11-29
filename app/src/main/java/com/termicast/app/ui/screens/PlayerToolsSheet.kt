@@ -331,7 +331,7 @@ fun PlayerToolsSheet(
                                 Text(
                                     text = "MediaCodec hardware path active. Software decoder preference is scheduled for M2; no fake toggle is shown.",
                                     color = TermiMuted,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
                                 )
                             }
                         }
@@ -363,7 +363,7 @@ fun PlayerToolsSheet(
                             Text(
                                 text = "LoudnessEnhancer applies above 100%. Effect depends on device audio DSP.",
                                 color = TermiMuted,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
                             )
                         }
                         item { SectionLabel("02", "5-band equalizer", TermiCyan) }
@@ -577,7 +577,7 @@ fun PlayerToolsSheet(
                                 Text(
                                     text = "Notification controls + MediaSession active. Playback continues when the app is backgrounded.",
                                     color = TermiMuted,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
                                 )
                             }
                         }
@@ -685,7 +685,7 @@ fun PlayerToolsSheet(
                                 Text(
                                     text = "Open the Cast screen for the QR code, media picker and real DLNA renderer list.",
                                     color = TermiMuted,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 12.sp)
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp)
                                 )
                                 Spacer(Modifier.height(8.dp))
                                 TermiButton(
@@ -719,7 +719,7 @@ fun PlayerToolsSheet(
                                 Text(
                                     text = "SSDP M-SEARCH + SOAP AVTransport. Devices are discovered on the current LAN; no demo renderers.",
                                     color = TermiMuted,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
                                 )
                             }
                         }
@@ -736,7 +736,7 @@ fun PlayerToolsSheet(
                             Text(
                                 text = "M1 real: Browser QR, DLNA, Bluetooth handoff. Google Cast, AirPlay, Roku, Tizen, webOS, Fire TV and WebRTC are M2 adapters and stay unavailable.",
                                 color = TermiMuted,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
                             )
                         }
                     }

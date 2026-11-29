@@ -237,7 +237,7 @@ fun TerminalScreen(
                     color = TermiGreen,
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontSize = 12.sp,
-                        lineHeight = 11.sp,
+                        lineHeight = 15.sp,
                         letterSpacing = 0.2.sp
                     )
                 )

@@ -421,7 +421,7 @@ fun SettingsScreen(
                 Text(
                     text = "Port change karne ke baad header ke server button se stop/start kijiye. QR receiver / aur /media serve karta hai.",
                     color = TermiMuted,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
                 )
                 Spacer(Modifier.height(8.dp))
                 TermiButton(
@@ -557,7 +557,7 @@ fun SettingsScreen(
                 Text(
                     text = "Test saved config par chalta hai. Pehle SAVE AI CONFIG dabaiye. Key local DataStore me rehti hai.",
                     color = TermiMuted,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
                 )
                 testResult?.let { result ->
                     Spacer(Modifier.height(7.dp))
@@ -566,7 +566,7 @@ fun SettingsScreen(
                     Text(
                         text = result,
                         color = TermiText,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 12.sp)
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp)
                     )
                 }
                 Spacer(Modifier.height(7.dp))
@@ -620,7 +620,7 @@ fun SettingsScreen(
                 Text(
                     text = "Ye sirf app data clear karta hai. Library files, MediaStore ya screenshots delete nahi hote.",
                     color = TermiMuted,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
                 )
             }
         }
@@ -657,7 +657,7 @@ fun SettingsScreen(
                     Text(
                         text = "No WebView app shell. No demo media. No fake devices.",
                         color = TermiMuted,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp)
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
                     )
                 }
                 Spacer(Modifier.height(8.dp))

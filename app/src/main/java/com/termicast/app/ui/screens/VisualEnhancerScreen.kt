@@ -309,7 +309,7 @@ fun VisualEnhancerScreen(
                         color = TermiMuted,
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontSize = 10.sp,
-                            lineHeight = 10.sp
+                            lineHeight = 14.sp
                         ),
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
