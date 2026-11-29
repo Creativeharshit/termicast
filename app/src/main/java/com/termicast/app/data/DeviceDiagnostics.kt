@@ -119,7 +119,9 @@ object DeviceDiagnostics {
         return buildString {
             appendLine("NETWORK")
             appendLine("active transports: ${transports.joinToString(", ")}")
-            appendLine("validated: ${caps?.isValidated == true}")
+            appendLine(
+                "validated: ${caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true}"
+            )
             appendLine("metered: ${manager?.isActiveNetworkMetered == true}")
             appendLine("interface: ${link?.interfaceName ?: "unknown"}")
             appendLine("local addresses: ${addresses.ifBlank { "unknown" }}")
