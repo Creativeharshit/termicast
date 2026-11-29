@@ -109,6 +109,8 @@ class PlayerManager {
     fun current(): TermiMedia? = currentMedia
 
     fun play(media: TermiMedia, autoPlay: Boolean = true) {
+        if (!::player.isInitialized) return
+        if (currentMedia?.uri != media.uri) subtitleUri = null
         currentMedia = media
         val builder = ExoMediaItem.Builder()
             .setUri(Uri.parse(media.uri))
@@ -156,7 +158,17 @@ class PlayerManager {
 
     fun togglePlayPause() {
         if (!::player.isInitialized) return
-        if (player.isPlaying) player.pause() else player.play()
+        when (player.playbackState) {
+            Player.STATE_ENDED -> {
+                player.seekTo(0)
+                player.play()
+            }
+            Player.STATE_IDLE -> {
+                player.prepare()
+                player.play()
+            }
+            else -> if (player.isPlaying) player.pause() else player.play()
+        }
     }
 
     fun playPause() = togglePlayPause()
@@ -316,6 +328,7 @@ class PlayerManager {
             runCatching { player.stop() }
             runCatching { player.clearMediaItems() }
         }
+        releaseAudioEffects()
         currentMedia = null
         subtitleUri = null
         abJob?.cancel()
@@ -342,21 +355,16 @@ class PlayerManager {
             .build()
         effects += Contrast(((state.contrast - 100f) / 100f).coerceIn(-1f, 1f))
         aspectRatioValue(state.aspectRatio)?.let { ratio ->
-            val layout = when (state.aspectRatio) {
-                "Fill" -> Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP
-                "Stretch" -> Presentation.LAYOUT_STRETCH_TO_FIT
-                else -> Presentation.LAYOUT_SCALE_TO_FIT
-            }
-            effects += Presentation.createForAspectRatio(ratio, layout)
+            // Fill/Stretch are handled by the real PlayerView resize mode using the
+            // actual decoded video aspect. Explicit ratios are letterboxed here.
+            effects += Presentation.createForAspectRatio(ratio, Presentation.LAYOUT_SCALE_TO_FIT)
         }
         runCatching { player.setVideoEffects(effects) }
     }
 
     private fun aspectRatioValue(label: String): Float? {
         return when (label) {
-            "Fit", "Original" -> null
-            "Fill" -> 16f / 9f
-            "Stretch" -> 16f / 9f
+            "Fit", "Original", "Fill", "Stretch" -> null
             "16:9" -> 16f / 9f
             "4:3" -> 4f / 3f
             "18:9" -> 18f / 9f
@@ -369,6 +377,13 @@ class PlayerManager {
             "2.39:1" -> 2.39f
             else -> null
         }
+    }
+
+    private fun releaseAudioEffects() {
+        runCatching { equalizer?.release() }
+        runCatching { loudnessEnhancer?.release() }
+        equalizer = null
+        loudnessEnhancer = null
     }
 
     private fun applyLoudness(percent: Int) {
@@ -421,6 +436,10 @@ class PlayerManager {
     private fun handleEnded() {
         val media = currentMedia ?: return
         val repeat = _state.value.repeatMode
+        if (repeat == RepeatMode.STOP) {
+            _state.update { it.copy(isPlaying = false) }
+            return
+        }
         if (repeat == RepeatMode.ONE) {
             player.seekTo(0)
             player.play()
@@ -490,6 +509,13 @@ class PlayerManager {
 
         override fun onTracksChanged(tracks: Tracks) {
             updateTracks(tracks)
+        }
+
+        override fun onAudioSessionIdChanged(audioSessionId: Int) {
+            releaseAudioEffects()
+            val state = _state.value
+            if (state.volumeBoost > 100) applyLoudness(state.volumeBoost)
+            if (state.equalizerBands.any { it != 0 }) applyEqualizer(state.equalizerBands)
         }
 
         override fun onVideoSizeChanged(videoSize: VideoSize) {

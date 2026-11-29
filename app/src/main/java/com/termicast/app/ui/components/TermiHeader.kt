@@ -91,7 +91,7 @@ fun TermiHeader(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 TermiLogo(
-                    size = 30.dp * settings.logoScale.coerceIn(0.6f, 2.0f),
+                    size = 34.dp * settings.logoScale.coerceIn(0.6f, 2.0f),
                     variant = settings.logoVariant,
                     animated = settings.animationsEnabled
                 )
@@ -109,11 +109,6 @@ fun TermiHeader(
                             maxLines = 1,
                             overflow = TextOverflow.Clip
                         )
-                        Spacer(Modifier.width(5.dp))
-                        TermiPill(
-                            text = if (BuildConfig.DEBUG) "DEV" else "PRO",
-                            color = if (BuildConfig.DEBUG) TermiAmber else TermiGreen
-                        )
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         StatusDot(active = serverActive, color = serverColor)
@@ -130,7 +125,7 @@ fun TermiHeader(
                             modifier = Modifier.weight(1f, fill = false)
                         )
                         Text(
-                            text = "  •  v1.0.0",
+                            text = "  •  v${BuildConfig.VERSION_NAME}",
                             color = TermiMuted,
                             style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                             maxLines = 1
@@ -140,7 +135,7 @@ fun TermiHeader(
             }
             Spacer(Modifier.width(4.dp))
             Row(
-                horizontalArrangement = Arrangement.spacedBy(3.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 TermiIconButton(
@@ -148,40 +143,40 @@ fun TermiHeader(
                     contentDescription = "Network radar",
                     onClick = onRadar,
                     tint = TermiCyan,
-                    size = 29.dp,
-                    iconSize = 15.dp
+                    size = 34.dp,
+                    iconSize = 18.dp
                 )
                 TermiIconButton(
                     icon = Icons.Rounded.Cast,
                     contentDescription = "Cast",
                     onClick = onCast,
                     tint = TermiText,
-                    size = 29.dp,
-                    iconSize = 15.dp
+                    size = 34.dp,
+                    iconSize = 18.dp
                 )
                 TermiIconButton(
                     icon = Icons.Rounded.SmartToy,
                     contentDescription = "Termi AI",
                     onClick = onAi,
                     tint = TermiCyan,
-                    size = 29.dp,
-                    iconSize = 15.dp
+                    size = 34.dp,
+                    iconSize = 18.dp
                 )
                 TermiIconButton(
                     icon = Icons.Rounded.PlayCircle,
                     contentDescription = "Mini player",
                     onClick = onMiniPlayer,
                     tint = TermiText,
-                    size = 29.dp,
-                    iconSize = 15.dp
+                    size = 34.dp,
+                    iconSize = 18.dp
                 )
                 TermiIconButton(
                     icon = Icons.Rounded.Tune,
                     contentDescription = "Quick panel",
                     onClick = onQuickPanel,
                     tint = TermiMuted,
-                    size = 29.dp,
-                    iconSize = 15.dp
+                    size = 34.dp,
+                    iconSize = 18.dp
                 )
             }
         }

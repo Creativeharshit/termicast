@@ -9,12 +9,21 @@ android {
     namespace = "com.termicast.app"
     compileSdk = 35
 
+    signingConfigs {
+        create("termicast") {
+            storeFile = rootProject.file("keystore/termicast.jks")
+            storePassword = "termicast"
+            keyAlias = "termicast"
+            keyPassword = "termicast"
+        }
+    }
+
     defaultConfig {
         applicationId = "com.termicast.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         vectorDrawables.useSupportLibrary = true
     }
 
@@ -22,11 +31,13 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
+            signingConfig = signingConfigs.getByName("termicast")
+            resValue("string", "app_name", "TermiCast DEV")
         }
         release {
             isMinifyEnabled = false
             isShrinkResources = false
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("termicast")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

@@ -75,7 +75,7 @@ fun TermiBottomNav(
                         .weight(1f)
                         .clip(RoundedCornerShape(11.dp))
                         .clickable { onSelect(tab) }
-                        .padding(vertical = 5.dp),
+                        .padding(vertical = 7.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Box(
@@ -90,9 +90,9 @@ fun TermiBottomNav(
                         imageVector = tab.icon,
                         contentDescription = tab.label,
                         tint = tint,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(22.dp)
                     )
-                    Spacer(Modifier.height(2.dp))
+                    Spacer(Modifier.height(3.dp))
                     Text(
                         text = tab.label,
                         color = tint,

@@ -23,6 +23,24 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Ensure stable signing key
+        run: |
+          mkdir -p keystore
+          if [ ! -f keystore/termicast.jks ]; then
+            keytool -genkeypair -v \
+              -keystore keystore/termicast.jks \
+              -storepass termicast -keypass termicast \
+              -alias termicast -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=TermiCast, OU=Android, O=TermiCast, L=India, ST=India, C=IN"
+          fi
+
+      - name: Upload signing key
+        uses: actions/upload-artifact@v4
+        with:
+          name: termicast-keystore
+          path: keystore/termicast.jks
+          if-no-files-found: error
+
       - name: Install SDK packages
         run: |
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"

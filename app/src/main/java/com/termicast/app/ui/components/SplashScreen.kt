@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.termicast.app.BuildConfig
 import com.termicast.app.ui.theme.TermiBase
 import com.termicast.app.ui.theme.TermiBaseDeep
 import com.termicast.app.ui.theme.TermiCyan
@@ -187,7 +188,7 @@ fun SplashScreen(
                 StatusDot(active = true, color = TermiGreen)
                 Spacer(Modifier.width(7.dp))
                 Text(
-                    text = "OFFLINE-FIRST // GPLv3 // v1.0.0",
+                    text = "OFFLINE-FIRST // GPLv3 // v${BuildConfig.VERSION_NAME}",
                     color = TermiMuted,
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontSize = 11.sp,

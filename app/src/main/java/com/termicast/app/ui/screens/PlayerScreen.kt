@@ -139,6 +139,11 @@ fun PlayerScreen(
     var dragPosition by remember { mutableStateOf<Float?>(null) }
     var playerViewRef by remember { mutableStateOf<PlayerView?>(null) }
     val media = state.current
+    val surfaceResizeMode = when (state.aspectRatio) {
+        "Fill" -> AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+        "Stretch" -> AspectRatioFrameLayout.RESIZE_MODE_FILL
+        else -> AspectRatioFrameLayout.RESIZE_MODE_FIT
+    }
 
     val subtitlePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
@@ -233,7 +238,8 @@ fun PlayerScreen(
             VideoSurface(
                 modifier = Modifier.fillMaxSize(),
                 mirror = state.mirror,
-                resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT,
+                resizeMode = surfaceResizeMode,
+                keepScreenOn = state.isPlaying,
                 onReady = { playerViewRef = it }
             )
             PlayerOverlay(
@@ -272,24 +278,24 @@ fun PlayerScreen(
                             contentDescription = "Picture in picture",
                             onClick = { enterPip() },
                             tint = TermiCyan,
-                            size = 31.dp,
-                            iconSize = 16.dp
+                            size = 44.dp,
+                            iconSize = 20.dp
                         )
                         TermiIconButton(
                             icon = Icons.Rounded.Cast,
                             contentDescription = "Cast",
                             onClick = { onCast(media) },
                             tint = TermiGreen,
-                            size = 31.dp,
-                            iconSize = 16.dp
+                            size = 44.dp,
+                            iconSize = 20.dp
                         )
                         TermiIconButton(
                             icon = Icons.Rounded.Tune,
                             contentDescription = "Tools",
                             onClick = { openTools(PlayerToolTab.VIDEO) },
                             tint = TermiMuted,
-                            size = 31.dp,
-                            iconSize = 16.dp
+                            size = 44.dp,
+                            iconSize = 20.dp
                         )
                     }
                 )
@@ -308,7 +314,8 @@ fun PlayerScreen(
                     VideoSurface(
                         modifier = Modifier.fillMaxSize(),
                         mirror = state.mirror,
-                        resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT,
+                        resizeMode = surfaceResizeMode,
+                        keepScreenOn = state.isPlaying,
                         onReady = { playerViewRef = it }
                     )
                     PlayerOverlay(
@@ -539,6 +546,15 @@ fun PlayerScreen(
                                 modifier = Modifier.weight(1f)
                             )
                             TermiButton(
+                                text = "Retry",
+                                onClick = {
+                                    AppGraph.player.clearError()
+                                    AppGraph.player.play(media)
+                                },
+                                accent = TermiCyan
+                            )
+                            Spacer(Modifier.width(5.dp))
+                            TermiButton(
                                 text = "Dismiss",
                                 onClick = { AppGraph.player.clearError() },
                                 accent = TermiMuted
@@ -766,8 +782,8 @@ private fun PlayerOverlay(
                         contentDescription = "Screenshot",
                         onClick = onScreenshot,
                         tint = TermiText,
-                        size = if (immersive) 32.dp else 27.dp,
-                        iconSize = if (immersive) 16.dp else 13.dp
+                        size = if (immersive) 44.dp else 36.dp,
+                        iconSize = if (immersive) 20.dp else 18.dp
                     )
                     Spacer(Modifier.width(4.dp))
                     TermiIconButton(
@@ -775,8 +791,8 @@ private fun PlayerOverlay(
                         contentDescription = "Cast",
                         onClick = onCast,
                         tint = TermiGreen,
-                        size = if (immersive) 32.dp else 27.dp,
-                        iconSize = if (immersive) 16.dp else 13.dp
+                        size = if (immersive) 44.dp else 36.dp,
+                        iconSize = if (immersive) 20.dp else 18.dp
                     )
                     Spacer(Modifier.width(4.dp))
                     TermiIconButton(
@@ -784,8 +800,8 @@ private fun PlayerOverlay(
                         contentDescription = "Picture in picture",
                         onClick = onPip,
                         tint = TermiText,
-                        size = if (immersive) 32.dp else 27.dp,
-                        iconSize = if (immersive) 16.dp else 13.dp
+                        size = if (immersive) 44.dp else 36.dp,
+                        iconSize = if (immersive) 20.dp else 18.dp
                     )
                     Spacer(Modifier.width(4.dp))
                     TermiIconButton(
@@ -793,8 +809,8 @@ private fun PlayerOverlay(
                         contentDescription = if (immersive) "Exit fullscreen" else "Fullscreen",
                         onClick = onFullscreen,
                         tint = TermiCyan,
-                        size = if (immersive) 32.dp else 27.dp,
-                        iconSize = if (immersive) 16.dp else 13.dp
+                        size = if (immersive) 44.dp else 36.dp,
+                        iconSize = if (immersive) 20.dp else 18.dp
                     )
                 }
 
@@ -808,12 +824,12 @@ private fun PlayerOverlay(
                         contentDescription = "Rewind 10 seconds",
                         onClick = { onSeekBy(-10_000L) },
                         tint = TermiText,
-                        size = if (immersive) 44.dp else 32.dp,
-                        iconSize = if (immersive) 22.dp else 16.dp
+                        size = if (immersive) 48.dp else 40.dp,
+                        iconSize = if (immersive) 24.dp else 20.dp
                     )
                     Box(
                         modifier = Modifier
-                            .size(if (immersive) 62.dp else 46.dp)
+                            .size(if (immersive) 66.dp else 54.dp)
                             .clip(RoundedCornerShape(50))
                             .background(TermiCyan.copy(alpha = 0.16f))
                             .border(1.dp, TermiCyan.copy(alpha = 0.7f), RoundedCornerShape(50))
@@ -824,7 +840,7 @@ private fun PlayerOverlay(
                             imageVector = if (state.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                             contentDescription = if (state.isPlaying) "Pause" else "Play",
                             tint = TermiCyan,
-                            modifier = Modifier.size(if (immersive) 32.dp else 24.dp)
+                            modifier = Modifier.size(if (immersive) 34.dp else 28.dp)
                         )
                     }
                     TermiIconButton(
@@ -832,8 +848,8 @@ private fun PlayerOverlay(
                         contentDescription = "Forward 10 seconds",
                         onClick = { onSeekBy(10_000L) },
                         tint = TermiText,
-                        size = if (immersive) 44.dp else 32.dp,
-                        iconSize = if (immersive) 22.dp else 16.dp
+                        size = if (immersive) 48.dp else 40.dp,
+                        iconSize = if (immersive) 24.dp else 20.dp
                     )
                 }
 
@@ -864,7 +880,7 @@ private fun PlayerOverlay(
                             activeTrackColor = TermiCyan,
                             inactiveTrackColor = Color.White.copy(alpha = 0.3f)
                         ),
-                        modifier = Modifier.height(24.dp)
+                        modifier = Modifier.height(38.dp)
                     )
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(

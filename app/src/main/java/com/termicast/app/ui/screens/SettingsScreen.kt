@@ -48,6 +48,7 @@ import androidx.compose.material3.Text
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -72,14 +73,16 @@ import com.termicast.app.ui.components.StatTile
 import com.termicast.app.ui.components.TermiButton
 import com.termicast.app.ui.components.TermiChip
 import com.termicast.app.ui.components.TermiGlassCard
+import com.termicast.app.ui.components.TermiLogo
 import com.termicast.app.ui.components.TermiPill
 import com.termicast.app.ui.components.TermiScreenTitle
 import com.termicast.app.ui.components.TermiSlider
 import com.termicast.app.ui.components.TermiSwitchRow
 import com.termicast.app.ui.components.TermiTextField
 import com.termicast.app.ui.components.UpdateCard
+import com.termicast.app.ui.components.UpdateCheckingCard
 import com.termicast.app.data.UpdateChecker
-import com.termicast.app.data.UpdateInfo
+import com.termicast.app.data.UpdateResult
 import com.termicast.app.ui.theme.TermiAmber
 import com.termicast.app.ui.theme.TermiCyan
 import com.termicast.app.ui.theme.TermiGreen
@@ -135,8 +138,25 @@ fun SettingsScreen(
     var testBusy by remember { mutableStateOf(false) }
     var testResult by remember { mutableStateOf<String?>(null) }
     var clearTarget by remember { mutableStateOf<String?>(null) }
-    var updateInfo by remember { mutableStateOf<UpdateInfo?>(null) }
+    var updateResult by remember { mutableStateOf<UpdateResult?>(null) }
     var checkingUpdate by remember { mutableStateOf(false) }
+    var updateDismissed by remember { mutableStateOf(false) }
+
+    fun runUpdateCheck(force: Boolean) {
+        if (checkingUpdate) return
+        checkingUpdate = true
+        updateDismissed = false
+        scope.launch {
+            val result = UpdateChecker.check(BuildConfig.VERSION_NAME, force = force)
+            updateResult = result
+            checkingUpdate = false
+            if (result is UpdateResult.Error) onSnackbar(result.message)
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        if (updateResult == null) runUpdateCheck(force = false)
+    }
 
     val serverLabel = when (serverState) {
         is CastServerState.On -> "ONLINE // ${serverState.ip}:${serverState.port}"
@@ -257,13 +277,40 @@ fun SettingsScreen(
                     accent = TermiCyan
                 )
                 Spacer(Modifier.height(9.dp))
+                TermiGlassCard(accent = TermiPurple, contentPadding = PaddingValues(10.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        TermiLogo(
+                            size = 34.dp * settings.logoScale.coerceIn(0.6f, 2.0f),
+                            variant = settings.logoVariant,
+                            animated = settings.animationsEnabled
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                text = "LIVE APPEARANCE PREVIEW",
+                                color = TermiText,
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    fontSize = 12.sp,
+                                    letterSpacing = 0.7.sp
+                                )
+                            )
+                            Text(
+                                text = "Logo ${(settings.logoScale * 100).toInt()}% // Font ${(settings.fontScale * 100).toInt()}% // Cutive Mono",
+                                color = TermiMuted,
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp)
+                            )
+                        }
+                    }
+                }
+                Spacer(Modifier.height(9.dp))
                 TermiSlider(
                     label = "App logo size",
                     value = settings.logoScale,
                     valueRange = 0.6f..2.0f,
                     onValueChange = onLogoScale,
                     accent = TermiPurple,
-                    valueLabel = "${(settings.logoScale * 100).toInt()}%"
+                    valueLabel = "${(settings.logoScale * 100).toInt()}%",
+                    steps = 27
                 )
                 Spacer(Modifier.height(4.dp))
                 TermiSlider(
@@ -272,7 +319,8 @@ fun SettingsScreen(
                     valueRange = 0.9f..1.8f,
                     onValueChange = onFontScale,
                     accent = TermiCyan,
-                    valueLabel = "${(settings.fontScale * 100).toInt()}%"
+                    valueLabel = "${(settings.fontScale * 100).toInt()}%",
+                    steps = 8
                 )
                 Spacer(Modifier.height(6.dp))
                 Row(
@@ -300,6 +348,17 @@ fun SettingsScreen(
                         modifier = Modifier.weight(1f)
                     )
                 }
+                Spacer(Modifier.height(6.dp))
+                TermiButton(
+                    text = "Reset appearance",
+                    onClick = {
+                        onFontScale(1.4f)
+                        onLogoScale(1f)
+                    },
+                    accent = TermiMuted,
+                    icon = Icons.Rounded.Refresh,
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
 
@@ -611,35 +670,28 @@ fun SettingsScreen(
                 )
                 Spacer(Modifier.height(8.dp))
                 TermiButton(
-                    text = if (checkingUpdate) "Checking update..." else "Check for updates",
-                    onClick = {
-                        if (!checkingUpdate) {
-                            checkingUpdate = true
-                            scope.launch {
-                                updateInfo = UpdateChecker.checkLatest(currentVersion = BuildConfig.VERSION_NAME)
-                                checkingUpdate = false
-                                if (updateInfo == null) {
-                                    onSnackbar("No newer real release found")
-                                }
-                            }
-                        }
-                    },
+                    text = if (checkingUpdate) "Checking GitHub releases..." else "Check for updates",
+                    onClick = { runUpdateCheck(force = true) },
                     accent = TermiGreen,
                     icon = Icons.Rounded.SystemUpdate,
                     enabled = !checkingUpdate,
                     modifier = Modifier.fillMaxWidth()
                 )
-                updateInfo?.let { info ->
+                if (checkingUpdate) {
                     Spacer(Modifier.height(8.dp))
-                    UpdateCard(
-                        info = info,
-                        onDownload = {
-                            val url = info.downloadUrl ?: info.htmlUrl
-                            openUrl(context, url)
-                        },
-                        onOpenRepo = { openUrl(context, UpdateChecker.REPO_URL) },
-                        onDismiss = { updateInfo = null }
-                    )
+                    UpdateCheckingCard()
+                } else {
+                    val result = updateResult
+                    if (result != null && !updateDismissed) {
+                        Spacer(Modifier.height(8.dp))
+                        UpdateCard(
+                            result = result,
+                            onOpenUrl = { url -> openUrl(context, url) },
+                            onOpenRepo = { openUrl(context, UpdateChecker.RELEASES_URL) },
+                            onRetry = { runUpdateCheck(force = true) },
+                            onDismiss = { updateDismissed = true }
+                        )
+                    }
                 }
             }
         }

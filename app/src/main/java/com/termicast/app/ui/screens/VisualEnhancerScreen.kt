@@ -45,6 +45,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.media3.ui.AspectRatioFrameLayout
 import com.termicast.app.AppGraph
 import com.termicast.app.player.PlayerUiState
 import com.termicast.app.ui.components.TermiButton
@@ -166,7 +167,12 @@ fun VisualEnhancerScreen(
             } else {
                 VideoSurface(
                     modifier = Modifier.fillMaxSize(),
-                    mirror = state.mirror
+                    mirror = state.mirror,
+                    resizeMode = when (state.aspectRatio) {
+                        "Fill" -> AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+                        "Stretch" -> AspectRatioFrameLayout.RESIZE_MODE_FILL
+                        else -> AspectRatioFrameLayout.RESIZE_MODE_FIT
+                    }
                 )
             }
             Row(

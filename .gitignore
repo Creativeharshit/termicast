@@ -13,3 +13,6 @@ app/build
 *.aab
 *.keystore
 *.jks
+
+termicast-main/
+!keystore/termicast.jks

@@ -121,7 +121,7 @@ fun TermiPill(
             .clip(RoundedCornerShape(50))
             .background(if (filled) color else color.copy(alpha = 0.12f))
             .border(1.dp, color.copy(alpha = if (filled) 1f else 0.42f), RoundedCornerShape(50))
-            .padding(horizontal = 7.dp, vertical = 2.dp),
+            .padding(horizontal = 8.dp, vertical = 3.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
@@ -143,8 +143,8 @@ fun TermiIconButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     tint: Color = TermiText,
-    size: Dp = 36.dp,
-    iconSize: Dp = 18.dp,
+    size: Dp = 44.dp,
+    iconSize: Dp = 20.dp,
     enabled: Boolean = true
 ) {
     Box(
@@ -191,11 +191,11 @@ fun TermiButton(
             disabledContainerColor = TermiGlassSoft,
             disabledContentColor = TermiMuted.copy(alpha = 0.5f)
         ),
-        contentPadding = PaddingValues(horizontal = 13.dp, vertical = 8.dp)
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
     ) {
         if (icon != null) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(14.dp))
-            Spacer(Modifier.width(6.dp))
+            Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(7.dp))
         }
         Text(
             text = text.uppercase(),
@@ -372,7 +372,7 @@ fun TermiSlider(
                 activeTrackColor = accent,
                 inactiveTrackColor = TermiMuted.copy(alpha = 0.22f)
             ),
-            modifier = Modifier.height(30.dp)
+            modifier = Modifier.height(44.dp)
         )
     }
 }
@@ -621,21 +621,21 @@ fun TermiScreenTitle(
                 icon = Icons.Rounded.ArrowBack,
                 contentDescription = "Back",
                 onClick = onBack,
-                size = 34.dp,
-                iconSize = 17.dp,
+                size = 40.dp,
+                iconSize = 19.dp,
                 tint = accent
             )
             Spacer(Modifier.width(9.dp))
         }
         Box(
             Modifier
-                .size(34.dp)
+                .size(40.dp)
                 .clip(RoundedCornerShape(10.dp))
                 .background(accent.copy(alpha = 0.1f))
                 .border(1.dp, accent.copy(alpha = 0.35f), RoundedCornerShape(10.dp)),
             contentAlignment = Alignment.Center
         ) {
-            Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
+            Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(21.dp))
         }
         Spacer(Modifier.width(9.dp))
         Column(Modifier.weight(1f)) {
