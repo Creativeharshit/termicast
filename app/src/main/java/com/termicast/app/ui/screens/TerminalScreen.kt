@@ -2,7 +2,9 @@ package com.termicast.app.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -35,6 +38,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -42,14 +47,29 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.termicast.app.cast.ServerPhase
+import com.termicast.app.cast.ServerSnapshot
+import com.termicast.app.data.DeviceDiagnostics
+import com.termicast.app.data.formatBytes
+import com.termicast.app.data.formatDuration
 import com.termicast.app.terminal.ShellSession
+import com.termicast.app.terminal.TerminalBridge
 import com.termicast.app.terminal.TerminalLineKind
 import com.termicast.app.ui.components.TermiButton
 import com.termicast.app.ui.components.TermiChip
@@ -62,7 +82,6 @@ import com.termicast.app.ui.theme.TermiAmber
 import com.termicast.app.ui.theme.TermiBase
 import com.termicast.app.ui.theme.TermiBaseDeep
 import com.termicast.app.ui.theme.TermiCyan
-import com.termicast.app.ui.theme.TermiGlassSoft
 import com.termicast.app.ui.theme.TermiGreen
 import com.termicast.app.ui.theme.TermiMuted
 import com.termicast.app.ui.theme.TermiPurple
@@ -71,6 +90,7 @@ import com.termicast.app.ui.theme.TermiText
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.io.File
+import java.util.Locale
 
 private const val TERMINAL_BANNER = """
 ╔╦╗╔═╗╦═╗╔╦╗╦╔═╗╔═╗╔═╗╔╦╗
@@ -78,50 +98,70 @@ private const val TERMINAL_BANNER = """
  ╩ ╚═╝╩╚═╩ ╩╩╚═╝╩ ╩╚═╝ ╩
 """
 
-private const val TERMINAL_HELP = """
-TERMINAL HELP
+private fun helpText(): String = """
+    TERMINAL HELP // NATIVE COMMAND ENVIRONMENT
 
-This is a real /system/bin/sh session running through ProcessBuilder.
-M1 has no PTY and no proot. PTY + Alpine/Debian lands in M2.
+    Built-ins (real app services):
+      help                         show this help
+      clear                        clear the screen
+      status                       app + server + player status
+      sysinfo / device             real device diagnostics
+      network                      real network interfaces
+      diagnostics                  full diagnostic report
+      server status                real server lifecycle
+      server start | stop | restart
+      server logs                  real server log ring
+      server health                live /health probe
+      files                        real MediaStore library
+      files scan                   rescan MediaStore
+      queue                        persistent queue
+      player                       current Media3 state
+      cast scan                    real SSDP scan
+      cast status                  server + discovered receivers
+      ai <question>                Termi AI (offline/cloud)
+      ai diagnose                  deterministic fault analysis
+      ai repair                    safe server auto-repair
+      admin                        open local admin console
 
-Built-ins:
-  help                 show this card
-  clear                clear the screen
-  termicast --status   app + shell status
-  ai <question>        ask Termi AI (offline or cloud)
-  restart              restart the shell (button)
+    Real shell (app sandbox, no PTY/proot/root):
+      pwd, ls -la, uname -a, getprop ro.product.model, df -h, ip addr
 
-Safe shell examples:
-  pwd
-  ls -la
-  uname -a
-  getprop ro.product.model
-  df -h
-  ip addr
-
-TermiCast never auto-runs commands suggested by AI.
-"""
+    Unknown commands are passed to /system/bin/sh. TermiCast never auto-runs
+    commands suggested by AI.
+""".trimIndent()
 
 @Composable
 fun TerminalScreen(
     session: ShellSession,
-    libraryCount: Int,
-    queueCount: Int,
-    serverUrl: String?,
-    onAiCommand: suspend (String) -> String,
+    bridge: TerminalBridge,
+    serverSnapshot: ServerSnapshot,
+    permissionNotice: (@Composable () -> Unit)? = null,
     onOpenFiles: () -> Unit,
     onOpenCast: () -> Unit,
+    onOpenAdmin: () -> Unit,
     onSnackbar: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val context = androidx.compose.ui.platform.LocalContext.current
+    val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
     val scope = rememberCoroutineScope()
     val lines by session.lines.collectAsState()
     val running by session.running.collectAsState()
     val listState = rememberLazyListState()
+    val focusRequester = remember { FocusRequester() }
+    val terminalInteraction = remember { MutableInteractionSource() }
     var input by remember { mutableStateOf("") }
     var aiBusy by remember { mutableStateOf(false) }
+    val history = remember { mutableStateListOf<String>() }
+    var historyIndex by remember { mutableIntStateOf(-1) }
+
+    val serverColor = when (serverSnapshot.phase) {
+        ServerPhase.RUNNING -> TermiGreen
+        ServerPhase.FAILED -> TermiRed
+        ServerPhase.STOPPED -> TermiMuted
+        else -> TermiAmber
+    }
 
     LaunchedEffect(Unit) {
         session.start()
@@ -133,66 +173,284 @@ fun TerminalScreen(
         }
     }
 
+    fun focusTerminal() {
+        runCatching { focusRequester.requestFocus() }
+        keyboard?.show()
+    }
+
     fun statusText(): String {
+        val snap = bridge.serverSnapshot()
+        val player = bridge.player()
+        val library = bridge.library().size
+        val queue = bridge.queue().size
         val dir = File(context.filesDir, "home").absolutePath
         return """
             TERMICAST STATUS
 
             shell: ${if (running) "/system/bin/sh ONLINE" else "OFFLINE"}
-            pty: unavailable in M1
             cwd: $dir
-            library: $libraryCount real items
-            queue: $queueCount items
-            cast_server: ${serverUrl ?: "off"}
-            ai: offline engine + optional cloud
+            library: $library real items
+            queue: $queue items
+            server: ${snap.phase.name} // ${snap.address()}
+            health: ${snap.health?.let { if (it.ok) "OK (${it.latencyMs} ms)" else "FAILED" } ?: "not checked"}
+            player: ${player.current?.title ?: "nothing"} // ${if (player.isPlaying) "PLAYING" else "PAUSED/IDLE"}
+            permissions: ${DeviceDiagnostics.permissionSummary(context)}
         """.trimIndent()
     }
 
-    fun submit() {
-        val command = input.trim()
-        if (command.isEmpty()) return
-        input = ""
-        when {
-            command == "clear" -> session.clear()
-            command == "help" -> {
-                session.appendCommand(command)
-                session.appendSystem(TERMINAL_HELP)
+    fun serverStatusText(): String {
+        val snap = bridge.serverSnapshot()
+        return buildString {
+            appendLine("SERVER // ${snap.phase.name}")
+            appendLine("step: ${snap.step}")
+            appendLine("address: ${snap.address()}")
+            appendLine("health: ${snap.health?.let { if (it.ok) "OK (${it.latencyMs} ms)" else "FAILED (${it.latencyMs} ms)" } ?: "not checked"}")
+            appendLine("uptime: ${formatDuration(snap.uptimeMs())}")
+            appendLine("requests: ${snap.requests} // bytes: ${formatBytes(snap.bytesServed)}")
+            appendLine("clients: ${snap.activeClients}")
+            if (snap.warnings.isNotEmpty()) {
+                appendLine("warnings:")
+                snap.warnings.forEach { appendLine("  - $it") }
             }
-            command == "termicast --status" -> {
+            snap.failure?.let {
+                appendLine("failure: ${it.code} // ${it.reason}")
+                appendLine("component: ${it.component}")
+                appendLine("fix:")
+                it.fixSteps.forEach { step -> appendLine("  - $step") }
+            }
+        }.trimEnd()
+    }
+
+    fun handleBuiltIn(command: String): Boolean {
+        val lower = command.lowercase(Locale.ROOT).trim()
+        when {
+            lower == "clear" -> {
+                session.clear()
+                return true
+            }
+
+            lower == "help" || lower == "?" -> {
+                session.appendCommand(command)
+                session.appendSystem(helpText())
+                return true
+            }
+
+            lower == "status" || lower == "termicast --status" -> {
                 session.appendCommand(command)
                 session.appendSystem(statusText())
+                return true
             }
-            command == "restart" -> session.restart()
-            command.startsWith("ai ") -> {
-                val question = command.removePrefix("ai ").trim()
+
+            lower == "sysinfo" || lower == "device" -> {
+                session.appendCommand(command)
+                session.appendSystem(DeviceDiagnostics.fullReport(context, bridge.serverSnapshot()))
+                return true
+            }
+
+            lower == "network" || lower == "network status" -> {
+                session.appendCommand(command)
+                session.appendSystem(DeviceDiagnostics.network(context))
+                return true
+            }
+
+            lower == "diagnostics" || lower == "diag" -> {
+                session.appendCommand(command)
+                scope.launch {
+                    session.appendSystem(runCatching { bridge.diagnostics() }.getOrElse { "DIAGNOSTICS FAILED // ${it.message ?: "unknown"}" })
+                }
+                return true
+            }
+
+            lower == "server" || lower == "server status" -> {
+                session.appendCommand(command)
+                session.appendSystem(serverStatusText())
+                return true
+            }
+
+            lower == "server start" -> {
+                session.appendCommand(command)
+                bridge.startServer()
+                session.appendSystem("SERVER START REQUESTED // actual state below")
+                scope.launch {
+                    delay(1200)
+                    session.appendSystem(serverStatusText())
+                }
+                return true
+            }
+
+            lower == "server stop" -> {
+                session.appendCommand(command)
+                bridge.stopServer()
+                session.appendSystem("SERVER STOP REQUESTED // actual state below")
+                scope.launch {
+                    delay(500)
+                    session.appendSystem(serverStatusText())
+                }
+                return true
+            }
+
+            lower == "server restart" -> {
+                session.appendCommand(command)
+                bridge.restartServer()
+                session.appendSystem("SERVER RESTART REQUESTED // actual state below")
+                scope.launch {
+                    delay(1900)
+                    session.appendSystem(serverStatusText())
+                }
+                return true
+            }
+
+            lower == "server logs" || lower == "logs" -> {
+                session.appendCommand(command)
+                val logs = bridge.serverLogs().takeLast(30)
+                if (logs.isEmpty()) {
+                    session.appendSystem("SERVER LOGS // empty")
+                } else {
+                    session.appendSystem(logs.joinToString("\n") { it.line() })
+                }
+                return true
+            }
+
+            lower == "server health" -> {
+                session.appendCommand(command)
+                scope.launch {
+                    session.appendSystem(runCatching { bridge.healthCheck() }.getOrElse { "HEALTH CHECK FAILED // ${it.message ?: "unknown"}" })
+                }
+                return true
+            }
+
+            lower == "files" || lower == "files list" -> {
+                session.appendCommand(command)
+                val items = bridge.library()
+                if (items.isEmpty()) {
+                    session.appendSystem("FILES // no real MediaStore items. Grant media permission and run: files scan")
+                } else {
+                    val body = items.take(20).joinToString("\n") { item ->
+                        "  ${item.title} // ${item.displayDuration} // ${item.resolution} // ${item.displaySize}"
+                    }
+                    session.appendSystem("FILES // ${items.size} real items\n$body")
+                }
+                return true
+            }
+
+            lower == "files scan" || lower == "files refresh" -> {
+                session.appendCommand(command)
+                scope.launch {
+                    session.appendSystem("FILES SCAN // reading MediaStore...")
+                    session.appendSystem(runCatching { bridge.refreshLibrary() }.getOrElse { "SCAN FAILED // ${it.message ?: "unknown"}" })
+                }
+                return true
+            }
+
+            lower == "queue" || lower == "queue list" -> {
+                session.appendCommand(command)
+                val items = bridge.queue()
+                if (items.isEmpty()) {
+                    session.appendSystem("QUEUE // empty")
+                } else {
+                    val body = items.take(20).mapIndexed { index, item ->
+                        "  ${index + 1}. ${item.title} // ${item.displayDuration}"
+                    }.joinToString("\n")
+                    session.appendSystem("QUEUE // ${items.size} items\n$body")
+                }
+                return true
+            }
+
+            lower == "player" || lower == "player status" -> {
+                session.appendCommand(command)
+                val state = bridge.player()
+                session.appendSystem(
+                    buildString {
+                        appendLine("PLAYER // Media3 ExoPlayer")
+                        appendLine("media: ${state.current?.title ?: "nothing"}")
+                        appendLine("state: ${if (state.isPlaying) "PLAYING" else "PAUSED/IDLE"} // buffering=${state.isBuffering}")
+                        appendLine("position: ${formatDuration(state.positionMs)} / ${formatDuration(state.durationMs)}")
+                        appendLine("speed: ${state.speed}x // volume: ${(state.volume * 100).toInt()}%")
+                        appendLine("decoder: ${state.decoder} // aspect: ${state.aspectRatio}")
+                        appendLine("tracks: ${state.audioTracks.size} audio // subtitles=${state.subtitlesEnabled}")
+                        state.error?.let { appendLine("error: $it") }
+                    }.trimEnd()
+                )
+                return true
+            }
+
+            lower == "cast scan" -> {
+                session.appendCommand(command)
+                scope.launch {
+                    session.appendSystem("CAST SCAN // real SSDP M-SEARCH...")
+                    session.appendSystem(runCatching { bridge.scanCast() }.getOrElse { "CAST SCAN FAILED // ${it.message ?: "unknown"}" })
+                }
+                return true
+            }
+
+            lower == "cast status" -> {
+                session.appendCommand(command)
+                session.appendSystem(bridge.castStatus())
+                return true
+            }
+
+            lower == "ai diagnose" || lower == "diagnose" -> {
+                session.appendCommand(command)
+                scope.launch {
+                    session.appendSystem("TERMI DIAGNOSTICS // deterministic engine...")
+                    session.appendAi(runCatching { bridge.aiDiagnose() }.getOrElse { "DIAGNOSE FAILED // ${it.message ?: "unknown"}" })
+                }
+                return true
+            }
+
+            lower == "ai repair" || lower == "repair" -> {
+                session.appendCommand(command)
+                scope.launch {
+                    session.appendSystem("TERMI REPAIR // safe app-owned actions only...")
+                    session.appendAi(runCatching { bridge.aiRepair() }.getOrElse { "REPAIR FAILED // ${it.message ?: "unknown"}" })
+                }
+                return true
+            }
+
+            lower == "admin" -> {
+                session.appendCommand(command)
+                session.appendSystem("ADMIN // opening local console")
+                onOpenAdmin()
+                return true
+            }
+
+            lower.startsWith("ai ") -> {
+                val question = command.substring(3).trim()
                 session.appendCommand(command)
                 if (question.isBlank()) {
                     session.appendError("USAGE // ai <question>")
+                } else if (aiBusy) {
+                    session.appendError("TERMI BUSY // wait for the current answer")
                 } else {
                     aiBusy = true
                     session.appendSystem("TERMI // thinking...")
                     scope.launch {
-                        val answer = runCatching { onAiCommand(question) }
+                        val answer = runCatching { bridge.askAi(question) }
                             .getOrElse { "AI error: ${it.message ?: "unknown"}" }
                         session.appendAi(answer)
                         aiBusy = false
                     }
                 }
+                return true
             }
-            else -> session.send(command)
         }
+        return false
     }
 
-    fun runQuick(command: String) {
-        input = ""
-        when (command) {
-            "clear" -> session.clear()
-            "help" -> {
-                session.appendCommand(command)
-                session.appendSystem(TERMINAL_HELP)
-            }
-            else -> session.send(command)
-        }
+    fun submit(raw: String = input) {
+        val command = raw.trim()
+        if (command.isEmpty()) return
+        if (raw == input) input = ""
+        if (history.lastOrNull() != command) history.add(command)
+        historyIndex = history.size
+        if (handleBuiltIn(command)) return
+        session.send(command)
+    }
+
+    fun recallHistory(direction: Int) {
+        if (history.isEmpty()) return
+        historyIndex = (historyIndex + direction).coerceIn(0, history.size)
+        input = if (historyIndex >= history.size) "" else history[historyIndex]
     }
 
     Column(
@@ -220,6 +478,14 @@ fun TerminalScreen(
                     iconSize = 15.dp
                 )
                 TermiIconButton(
+                    icon = Icons.Rounded.AdminPanelSettings,
+                    contentDescription = "Admin console",
+                    onClick = onOpenAdmin,
+                    tint = TermiCyan,
+                    size = 31.dp,
+                    iconSize = 15.dp
+                )
+                TermiIconButton(
                     icon = Icons.Rounded.Refresh,
                     contentDescription = "Restart shell",
                     onClick = { session.restart() },
@@ -229,6 +495,8 @@ fun TerminalScreen(
                 )
             }
         )
+
+        permissionNotice?.invoke()
 
         TermiGlassCard(accent = TermiGreen, contentPadding = PaddingValues(11.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -244,37 +512,62 @@ fun TerminalScreen(
                 Spacer(Modifier.weight(1f))
                 Column(horizontalAlignment = Alignment.End) {
                     TermiPill(
-                        text = if (running) "ONLINE" else "OFFLINE",
-                        color = if (running) TermiGreen else TermiRed,
-                        filled = running
+                        text = serverSnapshot.phase.name,
+                        color = serverColor,
+                        filled = serverSnapshot.phase == ServerPhase.RUNNING
                     )
                     Spacer(Modifier.height(4.dp))
-                    TermiPill(text = "M1 // NO PTY", color = TermiAmber)
+                    TermiPill(
+                        text = if (running) "NATIVE SH" else "SHELL OFF",
+                        color = if (running) TermiGreen else TermiRed
+                    )
                 }
             }
             Spacer(Modifier.height(7.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = "NATIVE SHELL // ${if (running) "PROCESS ALIVE" else "NOT RUNNING"}",
-                    color = TermiMuted,
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = 10.sp,
-                        letterSpacing = 0.8.sp
-                    ),
-                    modifier = Modifier.weight(1f)
-                )
+            Text(
+                text = "SERVER // ${serverSnapshot.step}",
+                color = serverColor,
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontSize = 10.sp,
+                    lineHeight = 14.sp,
+                    letterSpacing = 0.4.sp
+                ),
+                maxLines = 2
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = "${serverSnapshot.address()} // health ${serverSnapshot.health?.let { "${it.latencyMs}ms" } ?: "—"} // clients ${serverSnapshot.activeClients}",
+                color = TermiMuted,
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontSize = 10.sp,
+                    letterSpacing = 0.4.sp
+                ),
+                maxLines = 1
+            )
+            Spacer(Modifier.height(7.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(5.dp)
+            ) {
                 TermiButton(
                     text = "Files",
                     onClick = onOpenFiles,
                     accent = TermiCyan,
                     icon = Icons.Rounded.Folder
                 )
-                Spacer(Modifier.width(5.dp))
                 TermiButton(
                     text = "Cast",
                     onClick = onOpenCast,
                     accent = TermiGreen,
                     icon = Icons.Rounded.PlayArrow
+                )
+                TermiButton(
+                    text = "Admin",
+                    onClick = onOpenAdmin,
+                    accent = TermiPurple,
+                    icon = Icons.Rounded.AdminPanelSettings
                 )
             }
         }
@@ -286,19 +579,21 @@ fun TerminalScreen(
             horizontalArrangement = Arrangement.spacedBy(5.dp)
         ) {
             listOf(
+                "server status",
+                "sysinfo",
+                "cast status",
+                "diagnostics",
                 "pwd",
                 "ls -la",
                 "uname -a",
                 "df -h",
-                "getprop ro.product.model",
-                "ip addr",
                 "help",
                 "clear"
             ).forEach { command ->
                 TermiChip(
                     text = command,
                     selected = false,
-                    onClick = { runQuick(command) },
+                    onClick = { submit(command) },
                     accent = TermiGreen
                 )
             }
@@ -315,6 +610,10 @@ fun TerminalScreen(
                     )
                 )
                 .border(1.dp, TermiGreen.copy(alpha = 0.22f), RoundedCornerShape(14.dp))
+                .clickable(
+                    interactionSource = terminalInteraction,
+                    indication = null
+                ) { focusTerminal() }
         ) {
             LazyColumn(
                 state = listState,
@@ -359,14 +658,39 @@ fun TerminalScreen(
             Text(
                 text = "$",
                 color = TermiGreen,
-                style = MaterialTheme.typography.titleLarge.copy(fontSize = 17.sp)
+                style = MaterialTheme.typography.titleLarge.copy(fontSize = 17.sp),
+                modifier = Modifier.clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null
+                ) { focusTerminal() }
             )
             Spacer(Modifier.width(7.dp))
             TermiTextField(
                 value = input,
-                onValueChange = { input = it },
-                modifier = Modifier.weight(1f),
-                placeholder = if (aiBusy) "TERMI is thinking..." else "type a command... (ai <question>)",
+                onValueChange = {
+                    input = it
+                    historyIndex = history.size
+                },
+                modifier = Modifier
+                    .weight(1f)
+                    .focusRequester(focusRequester)
+                    .onPreviewKeyEvent { event ->
+                        if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                        when (event.key) {
+                            Key.DirectionUp -> {
+                                recallHistory(-1)
+                                true
+                            }
+
+                            Key.DirectionDown -> {
+                                recallHistory(1)
+                                true
+                            }
+
+                            else -> false
+                        }
+                    },
+                placeholder = if (aiBusy) "TERMI is thinking..." else "type command or shell... (help)",
                 accent = TermiGreen,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
                 keyboardActions = KeyboardActions(onGo = { submit() })
@@ -384,4 +708,3 @@ fun TerminalScreen(
         }
     }
 }
-

@@ -3,8 +3,20 @@ package com.termicast.app.cast
 sealed interface CastServerState {
     data object Off : CastServerState
     data object Starting : CastServerState
-    data class On(val ip: String, val port: Int, val clients: Int) : CastServerState
-    data class Error(val message: String) : CastServerState
+    data class On(
+        val ip: String,
+        val port: Int,
+        val clients: Int,
+        val uptimeMs: Long = 0L,
+        val requests: Long = 0L,
+        val bytesServed: Long = 0L,
+        val healthOk: Boolean = false
+    ) : CastServerState
+
+    data class Error(
+        val message: String,
+        val code: String = "SERVER_ERROR"
+    ) : CastServerState
 }
 
 data class DlnaDevice(

@@ -50,7 +50,10 @@ data class TermiSettings(
     val serverPort: Int = 8765,
     val includeHidden: Boolean = false,
     val fontScale: Float = 1.4f,
-    val logoScale: Float = 1f
+    val logoScale: Float = 1f,
+    val permissionsPromptDone: Boolean = false,
+    val adminPinSet: Boolean = false,
+    val adminAutoLockMinutes: Int = 10
 )
 
 fun formatDuration(ms: Long): String {

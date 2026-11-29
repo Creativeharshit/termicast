@@ -38,7 +38,7 @@ data class AiContext(
     val recentTitles: List<String>,
     val serverUrl: String?,
     val dlnaCount: Int,
-    val version: String = "1.1.1"
+    val version: String = com.termicast.app.BuildConfig.VERSION_NAME
 ) {
     companion object {
         fun from(

@@ -21,6 +21,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Cast
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -81,6 +82,7 @@ import com.termicast.app.ui.components.TermiSwitchRow
 import com.termicast.app.ui.components.TermiTextField
 import com.termicast.app.ui.components.UpdateCard
 import com.termicast.app.ui.components.UpdateCheckingCard
+import com.termicast.app.data.DeviceDiagnostics
 import com.termicast.app.data.UpdateChecker
 import com.termicast.app.data.UpdateResult
 import com.termicast.app.ui.theme.TermiAmber
@@ -125,6 +127,9 @@ fun SettingsScreen(
     onClearBookmarks: () -> Unit,
     onRefreshLibrary: () -> Unit,
     onOpenCast: () -> Unit,
+    onOpenAdmin: () -> Unit,
+    onRequestPermissions: () -> Unit,
+    onOpenAppSettings: () -> Unit,
     onSnackbar: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -625,7 +630,55 @@ fun SettingsScreen(
             }
         }
 
-        item { SectionLabel(index = "05", title = "about", accent = TermiCyan) }
+        item { SectionLabel(index = "05", title = "security & permissions", accent = TermiAmber) }
+
+        item {
+            TermiGlassCard(accent = TermiAmber) {
+                InfoRow(
+                    "permissions",
+                    DeviceDiagnostics.permissionSummary(context),
+                    accent = TermiGreen
+                )
+                InfoRow(
+                    "admin pin",
+                    if (settings.adminPinSet) "SET // salted hash" else "NOT SET",
+                    accent = if (settings.adminPinSet) TermiGreen else TermiAmber
+                )
+                InfoRow("auto lock", "${settings.adminAutoLockMinutes} min", accent = TermiAmber)
+                Spacer(Modifier.height(8.dp))
+                TermiButton(
+                    text = "Open admin console",
+                    onClick = onOpenAdmin,
+                    accent = TermiCyan,
+                    icon = Icons.Rounded.AdminPanelSettings,
+                    filled = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(Modifier.height(6.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    TermiButton(
+                        text = "Grant access",
+                        onClick = onRequestPermissions,
+                        accent = TermiGreen,
+                        modifier = Modifier.weight(1f)
+                    )
+                    TermiButton(
+                        text = "App settings",
+                        onClick = onOpenAppSettings,
+                        accent = TermiMuted,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = "Media permission sirf real MediaStore files padhne ke liye. Notification permission background playback status ke liye. Admin PIN local PBKDF2 hash hai — koi default password nahi.",
+                    color = TermiMuted,
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
+                )
+            }
+        }
+
+        item { SectionLabel(index = "06", title = "about", accent = TermiCyan) }
 
         item {
             TermiGlassCard(accent = TermiCyan) {
